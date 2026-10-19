@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-10-19T19:08:14.326548+00:00",
+  "python": "3.9.6",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "seeds": 100,
+  "deadline_simulated_s": 3,
+  "http": true,
+  "repeats": 3,
+  "scale": 0.1,
+  "http_seed": 42,
+  "http_limit_order": [
+    2,
+    5,
+    "None"
+  ],
+  "synthetic_backend": true
+}

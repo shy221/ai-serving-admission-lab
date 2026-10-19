@@ -1,0 +1,5 @@
+55 requests; all completed; no rejection or expiry.
+Max waiting queue: 5.
+p95 queue wait: 3.13s.
+p95 end-to-end latency: 4.12s.
+Last completion: 59.83s.

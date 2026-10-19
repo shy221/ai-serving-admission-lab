@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-serving-admission-lab"
+version = "0.1.0"
+description = "Reproducible admission-control experiments with simulation and synthetic HTTP serving"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["admission_lab*"]

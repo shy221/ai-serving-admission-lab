@@ -1,0 +1,2 @@
+# Python csv.writer emits RFC-style CRLF records; do not flag CR as whitespace.
+*.csv whitespace=cr-at-eol
