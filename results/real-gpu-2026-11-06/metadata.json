@@ -1,0 +1,41 @@
+{
+  "pod": "uizgdrox0w1azv",
+  "utc": "2026-11-07T03:16:29.960331+00:00",
+  "python": "3.12.3",
+  "gateways": {
+    "8080": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 5,
+      "outcomes": {
+        "completed": 17,
+        "rejected": 24
+      }
+    },
+    "8081": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 64,
+      "outcomes": {
+        "completed": 120
+      }
+    },
+    "8082": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 5,
+      "outcomes": {
+        "completed": 54,
+        "rejected": 66
+      }
+    }
+  },
+  "source_sha256": {
+    "admission_lab/__init__.py": "05ce09731b1e90f074ce914cddacb5bbd22ecc8c53abdfd49c0def31f70be7c2",
+    "admission_lab/gateway.py": "42d31761dbe809ef32d9a6a4e96c730b8deabff1e40261020c257c0d2d0dd1b7",
+    "admission_lab/prompt_load.py": "bf741895ae2bdc58ff71d84032fd037b9e28030801e70ab7de5ea2d0ddc037aa"
+  }
+}

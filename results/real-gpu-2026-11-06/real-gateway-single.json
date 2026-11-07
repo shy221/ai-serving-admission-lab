@@ -1,0 +1,37 @@
+{
+  "config": {
+    "base": "http://127.0.0.1:8080",
+    "model": "thesis-model",
+    "requests": 1,
+    "rate": 4,
+    "deadline": 3,
+    "max_tokens": 64,
+    "out": "results-local/real-gateway-single.json"
+  },
+  "summary": {
+    "offered": 1,
+    "completed": 1,
+    "rejected": 0,
+    "expired": 0,
+    "errors": 0,
+    "timely": 1,
+    "timely_percent": 100.0,
+    "deadline_s": 3,
+    "max_dispatch_lag_s": 8.99509759619832e-05
+  },
+  "requests": [
+    {
+      "id": 0,
+      "kind": "short",
+      "status": "completed",
+      "http_status": 200,
+      "latency_s": 0.18043350102379918,
+      "ttft_s": 0.06127177306916565,
+      "dispatch_lag_s": 8.99509759619832e-05,
+      "queue_wait_s": "5.969079211354256e-06",
+      "text": "Reconciliation is the process of ensuring that financial records match with each other and with external sources to verify accuracy and prevent discrepancies.",
+      "done": true,
+      "request_id": "fd375d38e9204a65b729d56c3b748b18"
+    }
+  ]
+}

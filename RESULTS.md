@@ -1,5 +1,7 @@
 # Recorded milestone results
 
+**Newer milestone:** [real vLLM / L4 results](docs/REAL-GPU-RESULTS.md), recorded November 6, 2026. The historical simulation and synthetic-worker results below remain unchanged and should not be confused with inference measurements.
+
 Recorded October 19, 2026 on local macOS / Python 3.9.6. No cloud compute used. Full host/runtime metadata is in `results/metadata.json`.
 
 ## Simulation: 100 paired workloads

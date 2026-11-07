@@ -4,9 +4,9 @@
 
 How much work should a serving system accept when demand exceeds capacity? This project compares FIFO admission policies using both a discrete-event simulation and a real local HTTP gateway with one synthetic worker. The objective is requests completed within a deadline divided by **all offered requests**—including rejected work in the denominator.
 
-**Status:** working local research prototype. No GPU/model inference, Kubernetes deployment, or production-scale claims. Python 3.9+, standard library only.
+**Status:** research prototype with real vLLM/GPU acceptance verified on one L4. No Kubernetes deployment or production-scale claims. Gateway and experiment runner: Python 3.9+, standard library only; GPU execution uses vLLM.
 
-**November 6 update:** a streaming vLLM gateway, bounded FIFO dispatch, queue expiry, prompt load generator, and pinned GPU launch script are now implemented. Local API-fixture tests pass; real GPU inference remains unverified. See [vLLM POC architecture and runbook](docs/VLLM-POC.md).
+**November 6 update:** real inference, streaming through the gateway, and three paired overload trials are verified. The five-space queue lowered accepted-request latency but did not improve the all-offered timely completion rate (45.0% versus 46.7%). See [real GPU results](docs/REAL-GPU-RESULTS.md) and the [POC runbook](docs/VLLM-POC.md).
 
 ## Finding
 
@@ -89,7 +89,7 @@ lab-01/, lab-02/      preserved original learning experiments
 
 Interactive inference combines variable request lengths with finite compute. Accepting every request can create a queue of answers that arrive too late to be useful. This project isolates admission behavior before introducing inference-runtime complexity. A real model can batch concurrent sequences, has prefill/decode phases and memory constraints, and does not behave like a serial sleep worker. Those differences are precisely why a GPU validation milestone is still needed.
 
-Next: validate on a fixed-capacity inference backend; record time to first token, generation duration, memory, cancellation behavior, and request-length classes. Compare queue limits with queue deadlines and then bounded retries. Hold batching/runtime configuration fixed when attributing effects to admission control.
+The first fixed-capacity real-backend comparison is complete; its findings differ from the simulation. Next: broaden the workload, select an application objective, and evaluate priority or deadline-aware policies. Cancellation/resource reclamation remains unverified. Hold batching/runtime configuration fixed when attributing effects to admission control.
 
 ## Development
 

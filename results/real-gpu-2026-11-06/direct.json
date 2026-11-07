@@ -1,0 +1,44 @@
+{
+  "latency_s": 0.38463737501297146,
+  "gpu": "NVIDIA L4, 595.91.07, 17988 MiB, 23034 MiB",
+  "response": {
+    "id": "chatcmpl-ad801edd4a9ce3ec",
+    "object": "chat.completion",
+    "created": 1794021160,
+    "model": "thesis-model",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Kubernetes reconciliation is the process of automatically updating and synchronizing resources across clusters to ensure consistency and reliability, ensuring that changes made in one cluster are reflected in all other clusters.",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-15ac6e12",
+    "usage": {
+      "prompt_tokens": 37,
+      "total_tokens": 73,
+      "completion_tokens": 36,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  }
+}

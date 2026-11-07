@@ -2,7 +2,7 @@
 
 Implementation and local protocol verification: November 6, 2026.
 
-**Status: gateway implemented; tested against a deterministic API fixture. Real vLLM/model/GPU execution has NOT yet been performed.** No compatible local GPU, Docker, or configured cloud CLI was found. A GPU host/account is required for the remaining acceptance step. No paid resources were created.
+**Updated status:** real vLLM/model/GPU execution is now verified on a private Runpod L4 Pod, including gateway streaming and matched burst trials. See [measured GPU results](REAL-GPU-RESULTS.md). The laptop has no compatible GPU/Docker setup; acceptance ran the gateway and runner inside the Pod. A private laptop-to-Pod tunnel remains unimplemented. The instructions below describe the launch path; provider session lifecycle is recorded separately.
 
 ## Architecture
 
@@ -87,9 +87,9 @@ Local verification: 14 tests passed. A separate 20-request HTTP smoke run agains
 - [x] Backend errors and truncated-stream failure release slots.
 - [x] Direct/gateway prompt runner and model readiness probe.
 - [x] Pinned GPU launch script; model revision and image digest checked remotely.
-- [ ] Start the real vLLM container on a GPU.
-- [ ] Record direct and gateway real-model responses.
-- [ ] Record a real-inference capacity/burst experiment and backend metrics.
+- [x] Start the real vLLM container on a GPU.
+- [x] Record direct and gateway real-model responses.
+- [x] Record a real-inference burst experiment and backend metrics. This is not a full capacity characterization.
 
 ## Files
 
