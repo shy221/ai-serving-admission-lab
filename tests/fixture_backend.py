@@ -1,0 +1,34 @@
+"""Protocol fixture, deliberately not an AI model or performance substitute."""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import time
+
+
+def fixture(delay=.02):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*args): pass
+        def do_GET(self):
+            data=json.dumps({'data':[{'id':'thesis-model'}]}).encode()
+            self.send_response(200);self.end_headers();self.wfile.write(data)
+        def do_POST(self):
+            body=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+            self.server.calls.append(body)
+            prompt=body['messages'][0]['content']
+            if prompt=='fail':
+                self.send_response(500);self.end_headers();return
+            time.sleep(delay)
+            self.send_response(200)
+            self.send_header('Content-Type','text/event-stream' if body['stream'] else 'application/json')
+            self.end_headers()
+            if body['stream']:
+                for text in ['fixture ', 'response']:
+                    data=json.dumps({'choices':[{'delta':{'content':text}}]})
+                    self.wfile.write(('data: '+data+'\n\n').encode());self.wfile.flush()
+                    time.sleep(delay)
+                if prompt!='truncate':
+                    self.wfile.write(b'data: [DONE]\n\n');self.wfile.flush()
+            else:
+                self.wfile.write(json.dumps({'choices':[{'message':{'content':'fixture response'}}]}).encode())
+    server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+    server.calls=[]
+    return server

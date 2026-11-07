@@ -6,6 +6,8 @@ How much work should a serving system accept when demand exceeds capacity? This 
 
 **Status:** working local research prototype. No GPU/model inference, Kubernetes deployment, or production-scale claims. Python 3.9+, standard library only.
 
+**November 6 update:** a streaming vLLM gateway, bounded FIFO dispatch, queue expiry, prompt load generator, and pinned GPU launch script are now implemented. Local API-fixture tests pass; real GPU inference remains unverified. See [vLLM POC architecture and runbook](docs/VLLM-POC.md).
+
 ## Finding
 
 Across 100 service-length sequences, with a three-second deadline:
