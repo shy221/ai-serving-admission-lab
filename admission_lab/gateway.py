@@ -1,4 +1,4 @@
-"""Bounded FIFO gateway for a vLLM chat-completions endpoint (stdlib only)."""
+"""Bounded FIFO/priority/aging gateway for a vLLM chat endpoint (stdlib only)."""
 import argparse
 from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -10,19 +10,25 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import uuid
+from .policies import CLASSES, POLICIES, rank, validate
 
 
 class Admission:
     """FIFO slot acquisition: queue capacity excludes active downstream requests."""
-    def __init__(self, concurrency=2, queue_limit=5):
+    def __init__(self, concurrency=2, queue_limit=5, policy='fifo', aging_interval=450.):
         if concurrency < 1 or queue_limit < 0:
             raise ValueError('concurrency >= 1, queue_limit >= 0 required')
         self.concurrency, self.queue_limit = concurrency, queue_limit
         self.active = 0
         self.waiting = deque()
         self.condition = threading.Condition()
+        validate(policy, aging_interval)
+        self.policy, self.aging_interval = policy, aging_interval
+        self.sequence = 0
 
-    def acquire(self, timeout):
+    def acquire(self, timeout, service_class='customer'):
+        if service_class not in CLASSES:
+            raise ValueError('unknown service class')
         end = time.monotonic() + timeout
         with self.condition:
             if self.active < self.concurrency and not self.waiting:
@@ -30,15 +36,20 @@ class Admission:
                 return 'accepted'
             if len(self.waiting) >= self.queue_limit:
                 return 'rejected'
-            ticket = object()
+            ticket = dict(service_class=service_class, arrival=time.monotonic(),
+                          sequence=self.sequence)
+            self.sequence += 1
             self.waiting.append(ticket)
             try:
                 while True:
                     remaining = end - time.monotonic()
                     if remaining <= 0:
                         return 'expired'
-                    if self.waiting[0] is ticket and self.active < self.concurrency:
-                        self.waiting.popleft()
+                    now = time.monotonic()
+                    selected = min(self.waiting, key=lambda item:rank(
+                        item, now, self.policy, self.aging_interval))
+                    if selected is ticket and self.active < self.concurrency:
+                        self.waiting.remove(ticket)
                         self.active += 1
                         return 'accepted'
                     self.condition.wait(remaining)
@@ -56,7 +67,8 @@ class Admission:
     def snapshot(self):
         with self.condition:
             return dict(active=self.active, waiting=len(self.waiting),
-                        concurrency=self.concurrency, queue_limit=self.queue_limit)
+                        concurrency=self.concurrency, queue_limit=self.queue_limit,
+                        policy=self.policy, aging_interval_s=self.aging_interval)
 
 
 class Journal:
@@ -76,10 +88,11 @@ class Journal:
 
 
 def make_gateway(backend, model, concurrency=2, queue_limit=5,
-                 queue_timeout=10., upstream_timeout=60., port=0, journal=None):
+                 queue_timeout=10., upstream_timeout=60., port=0, journal=None,
+                 policy='fifo', aging_interval=450.):
     if queue_timeout <= 0 or upstream_timeout <= 0:
         raise ValueError('timeouts must be positive')
-    gate = Admission(concurrency, queue_limit)
+    gate = Admission(concurrency, queue_limit, policy, aging_interval)
     journal = journal or Journal()
     backend = backend.rstrip('/')
 
@@ -154,11 +167,16 @@ def make_gateway(backend, model, concurrency=2, queue_limit=5,
                 stream=payload.get('stream',False)
                 if type(stream) is not bool:
                     raise ValueError('stream must be boolean')
+                service_class=payload.get('service_class','customer')
+                if not isinstance(service_class,str) or service_class not in CLASSES:
+                    raise ValueError('unknown service_class')
+                event['service_class']=service_class
+                event['policy']=policy
                 # Narrow POC contract; arbitrary backend parameters are not forwarded.
                 body=dict(model=model,messages=messages,max_tokens=tokens,
                           stream=stream,temperature=0)
                 admitted_at=time.monotonic()
-                decision=gate.acquire(queue_timeout)
+                decision=gate.acquire(queue_timeout, service_class)
                 event['queue_wait_s']=time.monotonic()-admitted_at
                 if decision != 'accepted':
                     event['outcome']=decision
@@ -238,9 +256,11 @@ if __name__=='__main__':
     p.add_argument('--upstream-timeout',type=float,default=60)
     p.add_argument('--port',type=int,default=8080)
     p.add_argument('--events',default='results-local/gateway-events.jsonl')
+    p.add_argument('--policy',choices=POLICIES,default='fifo')
+    p.add_argument('--aging-interval',type=float,default=450.)
     a=p.parse_args()
     server=make_gateway(a.backend,a.model,a.concurrency,a.queue_limit,a.queue_timeout,
-                        a.upstream_timeout,a.port,Journal(a.events))
+                        a.upstream_timeout,a.port,Journal(a.events),a.policy,a.aging_interval)
     print('Gateway listening on http://127.0.0.1:%d'%server.server_port,flush=True)
     try:
         server.serve_forever()

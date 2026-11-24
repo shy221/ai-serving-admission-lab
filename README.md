@@ -8,6 +8,8 @@ How much work should a serving system accept when demand exceeds capacity? This 
 
 **November 6 update:** real inference, streaming through the gateway, and three paired overload trials are verified. The five-space queue lowered accepted-request latency but did not improve the all-offered timely completion rate (45.0% versus 46.7%). See [real GPU results](docs/REAL-GPU-RESULTS.md) and the [POC runbook](docs/VLLM-POC.md).
 
+**November 24 update:** [pet-pharmacy service contract](docs/PET-SERVICE-CONTRACT.md), class-aware FIFO/priority/aging dispatch, and [180 local policy comparisons](docs/PET-POLICY-RESULTS.md) are implemented. These new policy findings are simulation-only; new GPU validation is pending. The experiment exposes a responsiveness/fairness/deadline tradeoff rather than one universally best policy.
+
 ## Finding
 
 Across 100 service-length sequences, with a three-second deadline:
