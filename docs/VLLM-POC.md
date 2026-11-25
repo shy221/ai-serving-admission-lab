@@ -76,7 +76,7 @@ The gateway uses Python's threaded standard-library HTTP server for a bounded re
 
 Upstream timeout bounds individual blocking network operations, not total generation duration. Detecting client disconnect during a queued wait is not implemented; such work can still dispatch. Once a streaming write detects disconnect, the gateway closes its upstream connection and releases its slot, but GPU cancellation/resource reclamation is **not verified**. Backend failures during a stream emit an error event without a successful terminal marker. Do not claim cancellation savings or strict end-to-end deadline enforcement.
 
-No automatic retries, shortest-job estimation, or deadline-aware scheduling are implemented yet. As of November 24, the gateway supports bounded FIFO, class priority, and aging plus queue expiry; see [pet-policy results](PET-POLICY-RESULTS.md). Real-GPU results recorded November 6 used FIFO only. Engine-level priority scheduling has not been evaluated.
+No automatic retries or shortest-job estimation are implemented. As of November 24, the gateway supports bounded FIFO, class priority, aging and urgent-staff deadline escalation plus queue expiry; see [deadline results](PET-DEADLINE-RESULTS.md). Real-GPU results recorded November 6 used FIFO only. Engine-level priority scheduling has not been evaluated; gateway urgency does not guarantee completion deadlines.
 
 ## Acceptance checklist
 

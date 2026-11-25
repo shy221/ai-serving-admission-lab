@@ -4,12 +4,13 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import statistics
+import math
 import time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 
-def send(base,model,prompt,max_tokens=64,scheduled=None,timeout=120,service_class=None):
+def send(base,model,prompt,max_tokens=64,scheduled=None,timeout=120,service_class=None,deadline_at=None):
     if scheduled is not None:
         time.sleep(max(0,scheduled-time.monotonic()))
     start=time.monotonic()
@@ -20,6 +21,12 @@ def send(base,model,prompt,max_tokens=64,scheduled=None,timeout=120,service_clas
               max_tokens=max_tokens,stream=True,temperature=0)
     if service_class is not None:
         body['service_class']=service_class
+    if deadline_at is not None:
+        remaining=deadline_at-start
+        if not math.isfinite(remaining) or remaining <= 0:
+            row.update(status='expired',latency_s=time.monotonic()-start,expired_before_send=True)
+            return row
+        body['deadline_after_s']=remaining
     try:
         request=Request(base.rstrip('/')+'/v1/chat/completions',
                         data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})

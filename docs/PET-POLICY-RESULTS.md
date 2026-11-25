@@ -1,5 +1,7 @@
 # Pet-pharmacy scheduling: implemented policies and local results
 
+Later extension: [staff deadline escalation](PET-DEADLINE-RESULTS.md) implements the approved urgent-staff override. The three-policy observations below are preserved as the earlier baseline.
+
 November 24, 2026. **New policy results are simulation-only. HTTP checks use a deterministic protocol fixture, not a model. No cloud resources were started.** Prior real-vLLM measurements remain a separate historical milestone.
 
 ## What changed

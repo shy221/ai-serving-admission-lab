@@ -1,0 +1,26 @@
+{
+  "workload_version": "pet-pharmacy-v1",
+  "seeds": 20,
+  "policies": [
+    "fifo",
+    "priority",
+    "aging",
+    "deadline"
+  ],
+  "concurrency": 2,
+  "queue_limit": 128,
+  "aging_interval_s": 450.0,
+  "deadline_window_s": 60.0,
+  "python": "3.9.6",
+  "execution": "simulation",
+  "staff_deadline_s": 300,
+  "interactive_first_text_target_s": 2,
+  "recorded_at_utc": "2026-11-25T01:47:50.642218+00:00",
+  "source_sha256": {
+    "pet_experiment.py": "db4daad843bbe4f10927f77508c134b78b932d4c6d85d9cf3f12afe31d3d39d8",
+    "pet_workload.py": "571fcc091a5ba8194a9013d47015d07e70d9feaf3ba2d0ec83fe6f69d4e47968",
+    "policies.py": "2099ffdc38ade5aae950f9c60d510735f6336dc18a7a4da2c34932175fa379f7",
+    "gateway.py": "974e8e6992e2cd905d02df454b057482866229e8efba6e6a71c2b3888ab15c97",
+    "prompt_load.py": "98d42b9f06aa2be29b67eda5e1364360e8fea2b5c4e7c072a68f2ae3d8f1dd60"
+  }
+}

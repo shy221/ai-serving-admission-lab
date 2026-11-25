@@ -16,8 +16,8 @@ from .policies import CLASSES, POLICIES, rank, validate
 from .prompt_load import send
 
 
-def simulate(trace, policy='fifo', concurrency=2, queue_limit=128, aging_interval=450.):
-    validate(policy,aging_interval)
+def simulate(trace, policy='fifo', concurrency=2, queue_limit=128, aging_interval=450., deadline_window=60.):
+    validate(policy,aging_interval,deadline_window)
     if concurrency<1 or queue_limit<0:
         raise ValueError('invalid capacity')
     pending=[]; running=[]; rows=[]; i=0; now=0.
@@ -32,7 +32,7 @@ def simulate(trace, policy='fifo', concurrency=2, queue_limit=128, aging_interva
         while running and running[0][0]<=now:
             heapq.heappop(running)
         while pending and len(running)<concurrency:
-            selected=min(pending,key=lambda r:rank(r,now,policy,aging_interval))
+            selected=min(pending,key=lambda r:rank(r,now,policy,aging_interval,deadline_window))
             pending.remove(selected);start(selected)
         while i<len(trace) and trace[i]['arrival']==now:
             row=dict(trace[i],status='rejected',start=None,end=None,
@@ -78,7 +78,8 @@ def http_replay(trace,base,model,scale):
     origin=time.monotonic()+.1
     def task(item):
         row=send(base,model,prompt(item['service_class'],item['input_size'],item['output_size'],item['prompt_variant']),
-                 item['max_tokens'],origin+item['arrival']*scale,service_class=item['service_class'])
+                 item['max_tokens'],origin+item['arrival']*scale,service_class=item['service_class'],
+                 deadline_at=origin+item['completion_deadline']*scale if item['completion_deadline'] is not None else None)
         row['wait_s']=float(row['queue_wait_s']) if row['queue_wait_s'] is not None else None
         deadline=item['completion_deadline']
         return dict(item,**row,completion_deadline=deadline*scale if deadline is not None else None,
@@ -91,6 +92,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--seeds',type=int,default=20)
     p.add_argument('--aging-interval',type=float,default=450.)
+    p.add_argument('--deadline-window',type=float,default=60.)
     p.add_argument('--out',type=Path,default=Path('results-local/pet-policies'))
     p.add_argument('--http-base',help='Optional existing gateway; its policy is configured separately')
     p.add_argument('--http-only',action='store_true',help='Skip the simulation sweep')
@@ -102,7 +104,7 @@ if __name__=='__main__':
         p.error('positive seeds/scale and HTTP requests 1..128 required')
     if a.http_only and not a.http_base:
         p.error('--http-only requires --http-base')
-    validate('aging',a.aging_interval)
+    validate('deadline',a.aging_interval,a.deadline_window)
     a.out.mkdir(parents=True,exist_ok=True)
     summaries=[]; traces=[]
     for share in (.25,.6,.85):
@@ -110,7 +112,7 @@ if __name__=='__main__':
             trace=workload(seed,share)
             traces.append(dict(seed=seed,customer_share=share,sha256=fingerprint(trace),requests=len(trace)))
             for policy in POLICIES:
-                rows=simulate(trace,policy,aging_interval=a.aging_interval)
+                rows=simulate(trace,policy,aging_interval=a.aging_interval,deadline_window=a.deadline_window)
                 summaries.append(dict(seed=seed,customer_share=share,policy=policy,classes=summarize(rows)))
                 if seed==0 and share==.6:
                     (a.out/f'{policy}-seed0.json').write_text(json.dumps(rows,indent=2)+'\n')
@@ -118,6 +120,7 @@ if __name__=='__main__':
     (a.out/'trace-manifest.json').write_text(json.dumps(traces,indent=2)+'\n')
     (a.out/'config.json').write_text(json.dumps(dict(workload_version=VERSION,seeds=a.seeds,
         policies=POLICIES,concurrency=2,queue_limit=128,aging_interval_s=a.aging_interval,
+        deadline_window_s=a.deadline_window,
         python=platform.python_version(),execution='http-replay' if a.http_only else 'simulation',staff_deadline_s=300,
         interactive_first_text_target_s=2,recorded_at_utc=datetime.now(timezone.utc).isoformat(),
         source_sha256={name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()

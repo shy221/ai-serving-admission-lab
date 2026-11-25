@@ -1,8 +1,9 @@
-"""Bounded FIFO/priority/aging gateway for a vLLM chat endpoint (stdlib only)."""
+"""Bounded FIFO/priority/aging/deadline gateway for a vLLM chat endpoint."""
 import argparse
 from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 import os
 from pathlib import Path
 import threading
@@ -14,21 +15,24 @@ from .policies import CLASSES, POLICIES, rank, validate
 
 
 class Admission:
-    """FIFO slot acquisition: queue capacity excludes active downstream requests."""
-    def __init__(self, concurrency=2, queue_limit=5, policy='fifo', aging_interval=450.):
+    """Policy-ordered slot acquisition; queue capacity excludes active requests."""
+    def __init__(self, concurrency=2, queue_limit=5, policy='fifo', aging_interval=450., deadline_window=60.):
         if concurrency < 1 or queue_limit < 0:
             raise ValueError('concurrency >= 1, queue_limit >= 0 required')
         self.concurrency, self.queue_limit = concurrency, queue_limit
         self.active = 0
         self.waiting = deque()
         self.condition = threading.Condition()
-        validate(policy, aging_interval)
+        validate(policy, aging_interval, deadline_window)
         self.policy, self.aging_interval = policy, aging_interval
+        self.deadline_window = deadline_window
         self.sequence = 0
 
-    def acquire(self, timeout, service_class='customer'):
+    def acquire(self, timeout, service_class='customer', deadline_at=None):
         if service_class not in CLASSES:
             raise ValueError('unknown service class')
+        if deadline_at is not None and (service_class != 'staff' or not math.isfinite(deadline_at)):
+            raise ValueError('finite deadline is supported only for staff')
         end = time.monotonic() + timeout
         with self.condition:
             if self.active < self.concurrency and not self.waiting:
@@ -37,7 +41,7 @@ class Admission:
             if len(self.waiting) >= self.queue_limit:
                 return 'rejected'
             ticket = dict(service_class=service_class, arrival=time.monotonic(),
-                          sequence=self.sequence)
+                          sequence=self.sequence, completion_deadline=deadline_at)
             self.sequence += 1
             self.waiting.append(ticket)
             try:
@@ -47,7 +51,7 @@ class Admission:
                         return 'expired'
                     now = time.monotonic()
                     selected = min(self.waiting, key=lambda item:rank(
-                        item, now, self.policy, self.aging_interval))
+                        item, now, self.policy, self.aging_interval, self.deadline_window))
                     if selected is ticket and self.active < self.concurrency:
                         self.waiting.remove(ticket)
                         self.active += 1
@@ -68,7 +72,8 @@ class Admission:
         with self.condition:
             return dict(active=self.active, waiting=len(self.waiting),
                         concurrency=self.concurrency, queue_limit=self.queue_limit,
-                        policy=self.policy, aging_interval_s=self.aging_interval)
+                        policy=self.policy, aging_interval_s=self.aging_interval,
+                        deadline_window_s=self.deadline_window)
 
 
 class Journal:
@@ -89,10 +94,10 @@ class Journal:
 
 def make_gateway(backend, model, concurrency=2, queue_limit=5,
                  queue_timeout=10., upstream_timeout=60., port=0, journal=None,
-                 policy='fifo', aging_interval=450.):
+                 policy='fifo', aging_interval=450., deadline_window=60.):
     if queue_timeout <= 0 or upstream_timeout <= 0:
         raise ValueError('timeouts must be positive')
-    gate = Admission(concurrency, queue_limit, policy, aging_interval)
+    gate = Admission(concurrency, queue_limit, policy, aging_interval, deadline_window)
     journal = journal or Journal()
     backend = backend.rstrip('/')
 
@@ -172,11 +177,18 @@ def make_gateway(backend, model, concurrency=2, queue_limit=5,
                     raise ValueError('unknown service_class')
                 event['service_class']=service_class
                 event['policy']=policy
+                deadline_after=payload.get('deadline_after_s')
+                if deadline_after is not None and (service_class != 'staff'
+                        or type(deadline_after) not in (int,float)
+                        or not math.isfinite(deadline_after) or not 0 < deadline_after <= 3600):
+                    raise ValueError('staff deadline_after_s must be in (0, 3600]')
+                deadline_at=arrival+deadline_after if deadline_after is not None else None
+                event['deadline_after_s']=deadline_after
                 # Narrow POC contract; arbitrary backend parameters are not forwarded.
                 body=dict(model=model,messages=messages,max_tokens=tokens,
                           stream=stream,temperature=0)
                 admitted_at=time.monotonic()
-                decision=gate.acquire(queue_timeout, service_class)
+                decision=gate.acquire(queue_timeout, service_class, deadline_at)
                 event['queue_wait_s']=time.monotonic()-admitted_at
                 if decision != 'accepted':
                     event['outcome']=decision
@@ -185,6 +197,7 @@ def make_gateway(backend, model, concurrency=2, queue_limit=5,
                                {'Retry-After':'1'} if decision=='rejected' else None)
                     return
                 acquired=True
+                event['deadline_slack_at_dispatch_s']=deadline_at-time.monotonic() if deadline_at is not None else None
                 upstream_start=time.monotonic()
                 request=Request(backend+'/v1/chat/completions',
                                 data=json.dumps(body).encode(), headers=upstream_headers())
@@ -258,9 +271,10 @@ if __name__=='__main__':
     p.add_argument('--events',default='results-local/gateway-events.jsonl')
     p.add_argument('--policy',choices=POLICIES,default='fifo')
     p.add_argument('--aging-interval',type=float,default=450.)
+    p.add_argument('--deadline-window',type=float,default=60.)
     a=p.parse_args()
     server=make_gateway(a.backend,a.model,a.concurrency,a.queue_limit,a.queue_timeout,
-                        a.upstream_timeout,a.port,Journal(a.events),a.policy,a.aging_interval)
+                        a.upstream_timeout,a.port,Journal(a.events),a.policy,a.aging_interval,a.deadline_window)
     print('Gateway listening on http://127.0.0.1:%d'%server.server_port,flush=True)
     try:
         server.serve_forever()

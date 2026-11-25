@@ -1,6 +1,8 @@
-# Pet-pharmacy service contract v0
+# Pet-pharmacy service contract v1
 
 Implementation milestone: November 24, 2026. This is an experimental service contract, not a deployed pharmacy service or a validated SLA.
+
+Approved design extension: a staff task with an explicit approaching deadline may outrank customer work. The initial escalation window is a configurable 60 seconds, chosen for experimentation rather than accepted as an optimal business threshold.
 
 ## Application meaning
 
@@ -31,8 +33,11 @@ All policies share queue capacity, downstream concurrency, and non-preemptive ga
 1. `fifo`: oldest waiting arrival first, ignoring class.
 2. `priority`: customer, then staff, then routine; FIFO within a class.
 3. `aging`: effective priority = max(0, base priority - floor(wait / aging interval)); FIFO breaks ties. Default interval 450 seconds. Staff reach highest priority after 450 seconds; routine after 900 seconds, and can advance one level after 450 seconds. Promotion affects ordering, not a reserved execution slot or a completion guarantee.
+4. `deadline`: retain aging, but promote waiting staff tasks to an urgent lane above customer work when 0 <= deadline - now <= 60 seconds. Urgent tasks use earliest deadline first, then arrival order. Other tasks retain aging order. Tasks with missing or already-passed deadlines do not receive the urgent override. This is a hybrid escalation rule, not global EDF or a service-time feasibility estimator.
 
-The 300-second staff deadline is measured but **not used for ordering** in these three policies. Consequently, staff can miss deadlines before their 450-second age promotion. Earliest-deadline or slack-aware scheduling is not yet implemented.
+The 300-second staff deadline is measured but not used for ordering in FIFO/priority/aging. The new deadline policy uses it for escalation. No gateway policy interrupts running requests or automatically discards already-missed staff work solely because its business deadline passed. The client can avoid sending work whose deadline has already passed before dispatch; queue timeout remains a separate mechanism. A full queue can still reject urgent staff requests.
+
+HTTP metadata: only staff may supply finite `deadline_after_s` in (0, 3600], interpreted as a remaining budget from gateway receipt. The gateway converts it to its monotonic clock and strips the metadata before forwarding to vLLM. Network transit can shift this server-relative budget versus the caller's original deadline; the client independently scores against the original planned deadline including dispatch lag. Production clock/transport semantics need further design.
 
 ## Workload provenance
 
@@ -53,6 +58,6 @@ The HTTP runner measures first nonempty text-content arrival, not an engine toke
 - [x] Explicit class metadata and FIFO/priority/aging implementations in the real gateway.
 - [x] Varied synthetic prompts with class/length separation and deterministic traces.
 - [x] Tests for ordering, aging, non-preemption, capacity/accounting, and metadata separation.
-- [x] 180 simulation comparisons and protocol-fixture HTTP verification.
+- [x] Original 180 comparisons plus an extended 240-comparison sweep (including reproduced baselines), and protocol-fixture HTTP verification. See [deadline results](PET-DEADLINE-RESULTS.md).
 - [ ] Run these new policies against real vLLM/GPU inference. Earlier November 6 GPU results cover FIFO queue limits only.
 - [ ] Validate/calibrate business targets, larger prompt diversity, and output usefulness.

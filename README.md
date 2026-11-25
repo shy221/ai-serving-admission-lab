@@ -10,6 +10,8 @@ How much work should a serving system accept when demand exceeds capacity? This 
 
 **November 24 update:** [pet-pharmacy service contract](docs/PET-SERVICE-CONTRACT.md), class-aware FIFO/priority/aging dispatch, and [180 local policy comparisons](docs/PET-POLICY-RESULTS.md) are implemented. These new policy findings are simulation-only; new GPU validation is pending. The experiment exposes a responsiveness/fairness/deadline tradeoff rather than one universally best policy.
 
+**Deadline extension:** urgent staff tasks can now outrank customers in a configurable deadline window. [240 paired local comparisons](docs/PET-DEADLINE-RESULTS.md) show improved staff deadline success with costs to customer responsiveness and routine waiting. This hybrid gateway policy remains unvalidated on the GPU; 31 tests pass locally.
+
 ## Finding
 
 Across 100 service-length sequences, with a three-second deadline:
