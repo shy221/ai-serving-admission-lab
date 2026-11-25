@@ -1,0 +1,29 @@
+{
+  "workload_version": "pet-pharmacy-v1",
+  "execution": "real-gpu-http",
+  "started_utc": "2026-11-25T02:08:54.645152+00:00",
+  "backend": "http://127.0.0.1:8000",
+  "model": "thesis-model",
+  "hardware": "NVIDIA L4, 595.112.07, 23034 MiB",
+  "python": "3.12.3",
+  "requests_per_run": 96,
+  "repeats": 4,
+  "arrival_scale": 0.01,
+  "inference_time_scaled": false,
+  "concurrency": 2,
+  "queue_limit": 128,
+  "queue_timeout_s": 120,
+  "aging_interval_s": 4.5,
+  "staff_completion_budget_s": 3.0,
+  "deadline_window_s": 0.6,
+  "customer_first_text_target_s": 2,
+  "source_sha256": {
+    "__init__.py": "05ce09731b1e90f074ce914cddacb5bbd22ecc8c53abdfd49c0def31f70be7c2",
+    "gateway.py": "eed034428693a95e14ead999d2c8dcfb497cc4253fabbca402af82f4d9652256",
+    "policies.py": "2099ffdc38ade5aae950f9c60d510735f6336dc18a7a4da2c34932175fa379f7",
+    "prompt_load.py": "afa2f37ba3292141c71b4ee21cc27455dbde27bf65c1402cb941afdd75cbeaae",
+    "pet_experiment.py": "db4daad843bbe4f10927f77508c134b78b932d4c6d85d9cf3f12afe31d3d39d8",
+    "pet_workload.py": "571fcc091a5ba8194a9013d47015d07e70d9feaf3ba2d0ec83fe6f69d4e47968",
+    "gpu_policies.py": "61536e39a1a150a66220e48273ed14d53e225234277e4338cd32c1b44559741b"
+  }
+}

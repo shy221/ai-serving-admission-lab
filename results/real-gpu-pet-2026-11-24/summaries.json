@@ -1,0 +1,1122 @@
+[
+  {
+    "repeat": 0,
+    "policy": "fifo",
+    "order": [
+      "fifo",
+      "priority",
+      "aging",
+      "deadline"
+    ],
+    "workload_sha256": "9ff2c8b216cb63291cc8502d0f05ed747c46c10e6feb132d734f82567a076f40",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "fifo",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 52,
+        "completed": 52,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.453273933031596,
+        "p95_wait_s": 14.43352500605397,
+        "max_wait_s": 14.985903020948172,
+        "first_text_within_2s": 4,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 22
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.677784112049267,
+        "p95_wait_s": 13.657584039960057,
+        "max_wait_s": 14.309775189030915,
+        "first_text_within_2s": 2,
+        "staff_deadline_success": 3,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 10
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 11.094065052922815,
+        "p95_wait_s": 11.075397578068078,
+        "max_wait_s": 11.627960042096674,
+        "first_text_within_2s": 5,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 7
+      }
+    }
+  },
+  {
+    "repeat": 0,
+    "policy": "priority",
+    "order": [
+      "fifo",
+      "priority",
+      "aging",
+      "deadline"
+    ],
+    "workload_sha256": "9ff2c8b216cb63291cc8502d0f05ed747c46c10e6feb132d734f82567a076f40",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "priority",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 52,
+        "completed": 52,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 5.793283125967719,
+        "p95_wait_s": 5.764475148986094,
+        "max_wait_s": 6.276467332034372,
+        "first_text_within_2s": 13,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 0
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 11.534454571898095,
+        "p95_wait_s": 11.515056218020618,
+        "max_wait_s": 11.555078697041608,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 22
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 16.301049055997282,
+        "p95_wait_s": 16.285525273066014,
+        "max_wait_s": 16.325059872004203,
+        "first_text_within_2s": 3,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 19
+      }
+    }
+  },
+  {
+    "repeat": 0,
+    "policy": "aging",
+    "order": [
+      "fifo",
+      "priority",
+      "aging",
+      "deadline"
+    ],
+    "workload_sha256": "9ff2c8b216cb63291cc8502d0f05ed747c46c10e6feb132d734f82567a076f40",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "aging",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 52,
+        "completed": 52,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.735450163949281,
+        "p95_wait_s": 14.719631742103957,
+        "max_wait_s": 15.270103394053876,
+        "first_text_within_2s": 13,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 23
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.912028056918643,
+        "p95_wait_s": 13.891374066006392,
+        "max_wait_s": 14.589322108076885,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 10
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 11.311696431948803,
+        "p95_wait_s": 11.286524513037875,
+        "max_wait_s": 11.8510774980532,
+        "first_text_within_2s": 3,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 19
+      }
+    }
+  },
+  {
+    "repeat": 0,
+    "policy": "deadline",
+    "order": [
+      "fifo",
+      "priority",
+      "aging",
+      "deadline"
+    ],
+    "workload_sha256": "9ff2c8b216cb63291cc8502d0f05ed747c46c10e6feb132d734f82567a076f40",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "deadline",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 52,
+        "completed": 52,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.639210682944395,
+        "p95_wait_s": 14.617616065079346,
+        "max_wait_s": 15.108449992025271,
+        "first_text_within_2s": 8,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 33
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.106614563963376,
+        "p95_wait_s": 13.082080633961596,
+        "max_wait_s": 13.106653954018839,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 6,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 2
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.660447244998068,
+        "p95_wait_s": 12.636843557003886,
+        "max_wait_s": 12.791703216033056,
+        "first_text_within_2s": 3,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 19
+      }
+    }
+  },
+  {
+    "repeat": 1,
+    "policy": "priority",
+    "order": [
+      "priority",
+      "aging",
+      "deadline",
+      "fifo"
+    ],
+    "workload_sha256": "617ae558410e0a1bb20b899275f135f3543f0c585c23105edfca77cc67f39dc1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "priority",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 57,
+        "completed": 57,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 7.1367041890043765,
+        "p95_wait_s": 7.116309251985513,
+        "max_wait_s": 7.316770098055713,
+        "first_text_within_2s": 14,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 0
+      },
+      "staff": {
+        "offered": 17,
+        "completed": 17,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 11.723564108018763,
+        "p95_wait_s": 11.705742346006446,
+        "max_wait_s": 11.705742346006446,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 17
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.105005172081292,
+        "p95_wait_s": 14.085011894931085,
+        "max_wait_s": 14.210934249917045,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 22
+      }
+    }
+  },
+  {
+    "repeat": 1,
+    "policy": "aging",
+    "order": [
+      "priority",
+      "aging",
+      "deadline",
+      "fifo"
+    ],
+    "workload_sha256": "617ae558410e0a1bb20b899275f135f3543f0c585c23105edfca77cc67f39dc1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "aging",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 57,
+        "completed": 57,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.301250619930215,
+        "p95_wait_s": 12.274892701068893,
+        "max_wait_s": 12.593885683105327,
+        "first_text_within_2s": 14,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 19
+      },
+      "staff": {
+        "offered": 17,
+        "completed": 17,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.349628051975742,
+        "p95_wait_s": 12.319346326985396,
+        "max_wait_s": 12.319346326985396,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 4
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.698348267935216,
+        "p95_wait_s": 12.676283726003021,
+        "max_wait_s": 12.732543483027257,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 22
+      }
+    }
+  },
+  {
+    "repeat": 1,
+    "policy": "deadline",
+    "order": [
+      "priority",
+      "aging",
+      "deadline",
+      "fifo"
+    ],
+    "workload_sha256": "617ae558410e0a1bb20b899275f135f3543f0c585c23105edfca77cc67f39dc1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "deadline",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 57,
+        "completed": 57,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.622499355929904,
+        "p95_wait_s": 12.604547307011671,
+        "max_wait_s": 12.86612725094892,
+        "first_text_within_2s": 13,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 23
+      },
+      "staff": {
+        "offered": 17,
+        "completed": 17,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 2.9823776580160484,
+        "p95_wait_s": 2.955819845898077,
+        "max_wait_s": 2.955819845898077,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 12,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 0
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.96601609303616,
+        "p95_wait_s": 12.944085565046407,
+        "max_wait_s": 13.029576963046566,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 22
+      }
+    }
+  },
+  {
+    "repeat": 1,
+    "policy": "fifo",
+    "order": [
+      "priority",
+      "aging",
+      "deadline",
+      "fifo"
+    ],
+    "workload_sha256": "617ae558410e0a1bb20b899275f135f3543f0c585c23105edfca77cc67f39dc1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "fifo",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 57,
+        "completed": 57,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.20918108697515,
+        "p95_wait_s": 12.186941719963215,
+        "max_wait_s": 12.497034192085266,
+        "first_text_within_2s": 6,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 19
+      },
+      "staff": {
+        "offered": 17,
+        "completed": 17,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.208396275993437,
+        "p95_wait_s": 12.19053525396157,
+        "max_wait_s": 12.19053525396157,
+        "first_text_within_2s": 2,
+        "staff_deadline_success": 3,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 4
+      },
+      "routine": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.599765668972395,
+        "p95_wait_s": 12.578629276016727,
+        "max_wait_s": 12.613888395950198,
+        "first_text_within_2s": 5,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 12
+      }
+    }
+  },
+  {
+    "repeat": 2,
+    "policy": "aging",
+    "order": [
+      "aging",
+      "deadline",
+      "fifo",
+      "priority"
+    ],
+    "workload_sha256": "d9f6df9064535a765498b9191bd620c6afc1d9d846c24605bd688f64e8788f8b",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "aging",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 59,
+        "completed": 59,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.647117263055407,
+        "p95_wait_s": 13.63119555497542,
+        "max_wait_s": 13.692903442075476,
+        "first_text_within_2s": 21,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 17
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.655184978968464,
+        "p95_wait_s": 13.63561922009103,
+        "max_wait_s": 14.18770566699095,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 9
+      },
+      "routine": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 10.12089239503257,
+        "p95_wait_s": 10.100954090012237,
+        "max_wait_s": 10.100954090012237,
+        "first_text_within_2s": 1,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 14
+      }
+    }
+  },
+  {
+    "repeat": 2,
+    "policy": "deadline",
+    "order": [
+      "aging",
+      "deadline",
+      "fifo",
+      "priority"
+    ],
+    "workload_sha256": "d9f6df9064535a765498b9191bd620c6afc1d9d846c24605bd688f64e8788f8b",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "deadline",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 59,
+        "completed": 59,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.516521170036867,
+        "p95_wait_s": 13.500522264977917,
+        "max_wait_s": 13.772127717034891,
+        "first_text_within_2s": 16,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 26
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 6.8145687859505415,
+        "p95_wait_s": 6.796202808036469,
+        "max_wait_s": 12.686027857009321,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 7,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 1
+      },
+      "routine": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 11.75830467697233,
+        "p95_wait_s": 11.737918692990206,
+        "max_wait_s": 11.737918692990206,
+        "first_text_within_2s": 1,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 14
+      }
+    }
+  },
+  {
+    "repeat": 2,
+    "policy": "fifo",
+    "order": [
+      "aging",
+      "deadline",
+      "fifo",
+      "priority"
+    ],
+    "workload_sha256": "d9f6df9064535a765498b9191bd620c6afc1d9d846c24605bd688f64e8788f8b",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "fifo",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 59,
+        "completed": 59,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.67019968002569,
+        "p95_wait_s": 13.653193476027809,
+        "max_wait_s": 13.689715933986008,
+        "first_text_within_2s": 9,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 18
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 13.703395958058536,
+        "p95_wait_s": 13.682591310003772,
+        "max_wait_s": 14.210318512050435,
+        "first_text_within_2s": 2,
+        "staff_deadline_success": 3,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 9
+      },
+      "routine": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 10.297545107081532,
+        "p95_wait_s": 10.276950536062941,
+        "max_wait_s": 10.276950536062941,
+        "first_text_within_2s": 3,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 2
+      }
+    }
+  },
+  {
+    "repeat": 2,
+    "policy": "priority",
+    "order": [
+      "aging",
+      "deadline",
+      "fifo",
+      "priority"
+    ],
+    "workload_sha256": "d9f6df9064535a765498b9191bd620c6afc1d9d846c24605bd688f64e8788f8b",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "priority",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 59,
+        "completed": 59,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 6.764137746067718,
+        "p95_wait_s": 6.744772130972706,
+        "max_wait_s": 6.958500370965339,
+        "first_text_within_2s": 21,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 0
+      },
+      "staff": {
+        "offered": 22,
+        "completed": 22,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 11.89557899790816,
+        "p95_wait_s": 11.879917845013551,
+        "max_wait_s": 12.002343605970964,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 22
+      },
+      "routine": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 16.182780609931797,
+        "p95_wait_s": 16.166975509026088,
+        "max_wait_s": 16.166975509026088,
+        "first_text_within_2s": 1,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 14
+      }
+    }
+  },
+  {
+    "repeat": 3,
+    "policy": "deadline",
+    "order": [
+      "deadline",
+      "fifo",
+      "priority",
+      "aging"
+    ],
+    "workload_sha256": "f5d3aa269aa01b6e2919b3808162438feab5be6736442dd3e0b5f4ca77025ce1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "deadline",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 63,
+        "completed": 63,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.232080174027942,
+        "p95_wait_s": 14.215820743935183,
+        "max_wait_s": 14.324484015000053,
+        "first_text_within_2s": 14,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 25
+      },
+      "staff": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 2.9685410949168727,
+        "p95_wait_s": 2.948728361981921,
+        "max_wait_s": 2.948728361981921,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 5,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 0
+      },
+      "routine": {
+        "offered": 18,
+        "completed": 18,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.573114553000778,
+        "p95_wait_s": 14.557763551012613,
+        "max_wait_s": 14.557763551012613,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 18
+      }
+    }
+  },
+  {
+    "repeat": 3,
+    "policy": "fifo",
+    "order": [
+      "deadline",
+      "fifo",
+      "priority",
+      "aging"
+    ],
+    "workload_sha256": "f5d3aa269aa01b6e2919b3808162438feab5be6736442dd3e0b5f4ca77025ce1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "fifo",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 63,
+        "completed": 63,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.407906542066485,
+        "p95_wait_s": 14.385645371046849,
+        "max_wait_s": 14.461130701005459,
+        "first_text_within_2s": 10,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 25
+      },
+      "staff": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 15.04892230592668,
+        "p95_wait_s": 15.026746685034595,
+        "max_wait_s": 15.026746685034595,
+        "first_text_within_2s": 2,
+        "staff_deadline_success": 2,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 5
+      },
+      "routine": {
+        "offered": 18,
+        "completed": 18,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.495956212980673,
+        "p95_wait_s": 14.467394419014454,
+        "max_wait_s": 14.467394419014454,
+        "first_text_within_2s": 1,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 8
+      }
+    }
+  },
+  {
+    "repeat": 3,
+    "policy": "priority",
+    "order": [
+      "deadline",
+      "fifo",
+      "priority",
+      "aging"
+    ],
+    "workload_sha256": "f5d3aa269aa01b6e2919b3808162438feab5be6736442dd3e0b5f4ca77025ce1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "priority",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 63,
+        "completed": 63,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 7.252709864056669,
+        "p95_wait_s": 7.232394657912664,
+        "max_wait_s": 7.352004955057055,
+        "first_text_within_2s": 17,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 0
+      },
+      "staff": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 12.00048012798652,
+        "p95_wait_s": 11.979859737912193,
+        "max_wait_s": 11.979859737912193,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 15
+      },
+      "routine": {
+        "offered": 18,
+        "completed": 18,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 15.279373079072684,
+        "p95_wait_s": 15.259927081991918,
+        "max_wait_s": 15.259927081991918,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 18
+      }
+    }
+  },
+  {
+    "repeat": 3,
+    "policy": "aging",
+    "order": [
+      "deadline",
+      "fifo",
+      "priority",
+      "aging"
+    ],
+    "workload_sha256": "f5d3aa269aa01b6e2919b3808162438feab5be6736442dd3e0b5f4ca77025ce1",
+    "execution": "real-gpu-http",
+    "arrival_scale": 0.01,
+    "inference_time_scaled": false,
+    "gateway": {
+      "active": 0,
+      "waiting": 0,
+      "concurrency": 2,
+      "queue_limit": 128,
+      "policy": "aging",
+      "aging_interval_s": 4.5,
+      "deadline_window_s": 0.6
+    },
+    "classes": {
+      "customer": {
+        "offered": 63,
+        "completed": 63,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.488572155009024,
+        "p95_wait_s": 14.467165390960872,
+        "max_wait_s": 14.538081064005382,
+        "first_text_within_2s": 17,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 22
+      },
+      "staff": {
+        "offered": 15,
+        "completed": 15,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 15.086568149039522,
+        "p95_wait_s": 15.06579811195843,
+        "max_wait_s": 15.06579811195843,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": 0,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 5
+      },
+      "routine": {
+        "offered": 18,
+        "completed": 18,
+        "rejected": 0,
+        "expired": 0,
+        "errors": 0,
+        "p95_ttft_s": 14.541803785949014,
+        "p95_wait_s": 14.526266381028108,
+        "max_wait_s": 14.526266381028108,
+        "first_text_within_2s": 0,
+        "staff_deadline_success": null,
+        "wait_over_600s": 0,
+        "wait_over_900s": 0,
+        "wait_over_scaled_900s": 18
+      }
+    }
+  }
+]

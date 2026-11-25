@@ -1,0 +1,614 @@
+[
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.28627022495493293,
+    "ttft_s": 0.20649470505304635,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The inventory for PET-A includes 12 units available and 3 units reserved.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 135,
+      "total_tokens": 153,
+      "completion_tokens": 18
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.27606134803500026,
+    "ttft_s": 0.20699304097797722,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "PET-A is currently on reserve with 3 units available for purchase.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 141,
+      "total_tokens": 156,
+      "completion_tokens": 15
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.10091929405461997,
+    "ttft_s": 0.03554420196451247,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "Staff must confirm the pending prescription details to ensure accuracy and prevent errors.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 136,
+      "total_tokens": 151,
+      "completion_tokens": 15
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6580366920679808,
+    "ttft_s": 0.02678244304843247,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Customer's Question:** What is the current inventory status of PET-A?\n\n**Workflow Steps:**\n\n1. **Identify Available Units for PET-A:**\n   - From the provided records, we can see that there are currently 12 units of PET-A available in stock.\n\n2. **Check Reserved Units:**\n   - The records also indicate that there are 3 units reserved for PET-A.\n\n3. **Summarize Inventory Information:**\n   - Total units available = Units available + Units reserved\n   - Total units available = 12 (available) + 3 (reserved)\n   - Total units available =",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 142,
+      "total_tokens": 270,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6508362320018932,
+    "ttft_s": 0.025502078933641315,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Customer:** I'm looking for information about PET-100. Can you tell me what it's worth?\n\n**Assistant:** PET-100 is currently in stock at our pharmacy. It has been reserved for two customers.\n\n**Customer:** What happens if I want to buy PET-100 now? Will it be available immediately or will I have to wait until later?\n\n**Assistant:** PET-100 is currently in stock and can be purchased immediately. However, we recommend checking availability before making a purchase to ensure you get the item you need quickly.\n\n**Customer:** That sounds good. Is there anything else",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 148,
+      "total_tokens": 276,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6770141370361671,
+    "ttft_s": 0.014432998024858534,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Customer's Question:** \"Why do we need to confirm the pending prescription details when there are no units left?\"\n\n**Answer:** When you have a prescription that is in stock but has no units remaining, it means that the pharmacy needs to ensure that all necessary medications are dispensed before the patient can receive them. This is crucial because:\n\n1. **Prescription Fulfillment**: The pharmacy must fulfill the order for the medication as soon as possible to avoid delays in delivery.\n\n2. **Patient Care**: Ensuring that patients receive their prescribed medications on time helps maintain patient safety and compliance with treatment plans.\n\n3. **Inventory Management**:",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 143,
+      "total_tokens": 271,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.13062559394165874,
+    "ttft_s": 0.02710234804544598,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The inventory information for PET-A and PET-B is available, but PET-C's inventory is zero.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 788,
+      "total_tokens": 809,
+      "completion_tokens": 21
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.1494763270020485,
+    "ttft_s": 0.027789119980297983,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The patient's order for PET-100 is still pending due to unresolved prescription details and no dispatch date confirmed.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 794,
+      "total_tokens": 819,
+      "completion_tokens": 25
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.11493426596280187,
+    "ttft_s": 0.027254198910668492,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "Staff must confirm pending prescription details to ensure accuracy and prevent errors in dispensing medications.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 789,
+      "total_tokens": 807,
+      "completion_tokens": 18
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6550398420076817,
+    "ttft_s": 0.02016841305885464,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Customer's Question:** What inventory information is available for PET-A?\n\n**Customer's Response:** The inventory information for PET-A is as follows:\n\n- **Available Units:** 12\n- **Reserved Units:** 3\n\n**Next Workflow Steps:**\n\n1. **Confirm Prescription Details:** The pharmacy staff should confirm all unresolved prescriptions to ensure that there are no discrepancies in the patient's medication history.\n\n2. **Update Inventory Records:** After confirming the prescription details, the pharmacy staff will update their inventory records accordingly. This step ensures that the correct number of units is available for each product.\n\n3. **Dispatch Orders:** Once the inventory",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 795,
+      "total_tokens": 923,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6612108800327405,
+    "ttft_s": 0.024970181984826922,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Customer:** I'm waiting for my prescription to be processed. Can you please explain what's happening in this scenario?\n\n**Pharmacist:** Of course! Let me walk through it step-by-step.\n\nFirstly, we have an **ORDER-100** that is pending at the pharmacy. This means there is a prescription awaiting processing from the patient. The pharmacy has confirmed that the prescription is pending but hasn't been dispatched yet.\n\nNext, let\u2019s look at the **PRODUCTS**:\n\n1. **PET-A**: Available units = 12, Reserved units = 3\n   - **Status**: Available units =",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 801,
+      "total_tokens": 929,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6613142570713535,
+    "ttft_s": 0.023372236057184637,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Explanation for the Customer:**\n\nThe customer is waiting to receive their prescription for PET-A, PET-B, and PET-C. The pharmacy staff has already confirmed that there are no reserves in either PET-A or PET-B (units 2) but still needs to ensure that all necessary information about the prescription is correctly filled out.\n\n**Why Staff Must Confirm Pending Prescription Details:**\n\n1. **Medical Suitability:** The pharmacy staff should verify if the patient's condition matches any of the products listed on the prescription. If the patient does not have the appropriate condition, it may be impossible to dispense the correct medication.\n\n2. **Sub",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 796,
+      "total_tokens": 924,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.17281735595315695,
+    "ttft_s": 0.01846394594758749,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The prescriber should prepare a staff handover list with unresolved orders for products PET-A, PET-B, and PET-C, noting that there are no available",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 138,
+      "total_tokens": 170,
+      "completion_tokens": 32
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.16971333406399935,
+    "ttft_s": 0.015797168016433716,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "Orders for PET-A and PET-B should be followed up as they have no available units. Orders for PET-C should also be reviewed to ensure it is still available",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 140,
+      "total_tokens": 172,
+      "completion_tokens": 32
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.09559799707494676,
+    "ttft_s": 0.014815448084846139,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "Prepare a synthesis of PET products for immediate use based on the current inventory levels.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 136,
+      "total_tokens": 153,
+      "completion_tokens": 17
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6432517489884049,
+    "ttft_s": 0.014020730974152684,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### Staff Handoff List\n\n#### Unresolved Order Facts:\n\n1. **PET-A**\n   - **Available Units:** 12\n   - **Reserved Units:** 3\n   \n2. **PET-B**\n   - **Available Units:** 2\n   - **Reserved Units:** 2\n   \n3. **PET-C**\n   - **Available Units:** 0\n   - **Reserved Units:** 0\n\n#### Next Workflow Steps:\n\n1. **Prescriber Review**:\n    - The prescriber should review all orders to ensure they have been properly accounted for in the inventory system.\n\n2. **Order Verification**",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 145,
+      "total_tokens": 273,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.646032510092482,
+    "ttft_s": 0.014609756064601243,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "To summarize the orders that require follow-up based on the given records:\n\n### Step-by-Step Summary\n\n1. **PET-A (Product A):**\n   - **Available Units:** 12\n   - **Reserved Units:** 3\n   - **Next Workflow Steps:**\n     - Check if there is any shortage of PET-A in the inventory.\n     - If there is a shortage, notify the customer to reorder.\n\n2. **PET-B (Product B):**\n   - **Available Units:** 2\n   - **Reserved Units:** 2\n   - **Next Workflow Steps:**\n     - Check if there",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 147,
+      "total_tokens": 275,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6827635141089559,
+    "ttft_s": 0.01633468410000205,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Callback Task List**\n\n1. **Update Available Units for PET-A**\n   - Update the available units of PET-A to 15.\n\n2. **Update Available Units for PET-B**\n   - Update the available units of PET-B to 4.\n\n3. **Update Available Units for PET-C**\n   - Update the available units of PET-C to 0.\n\n4. **Check Availability of PET-A**\n   - Verify that PET-A is now available at 15 units.\n\n5. **Check Availability of PET-B**\n   - Verify that PET-B is now available at 4 units.\n\n6. **Check Availability of",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 143,
+      "total_tokens": 271,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.08385477203410119,
+    "ttft_s": 0.0314417650224641,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "No unresolved orders found based on the provided records.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 791,
+      "total_tokens": 802,
+      "completion_tokens": 11
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.11983201105613261,
+    "ttft_s": 0.0279982479987666,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "No follow-up is needed for any of the prescriptions as they have been resolved and dispatched.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 793,
+      "total_tokens": 812,
+      "completion_tokens": 19
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.07452755398117006,
+    "ttft_s": 0.022331677027978003,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "No further action required based on the provided information.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 789,
+      "total_tokens": 800,
+      "completion_tokens": 11
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6574468960752711,
+    "ttft_s": 0.027920379070565104,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### Staff Handoff List\n\n#### Unresolved Order Facts:\n\n1. **PET-A**\n   - **Available Units:** 12\n   - **Reserved Units:** 3\n   - **Prescription Clarification Pending:** Yes\n   - **Dispatch Date Confirmed:** No\n\n2. **PET-B**\n   - **Available Units:** 2\n   - **Reserved Units:** 2\n   - **Prescription Clarification Pending:** Yes\n   - **Dispatch Date Confirmed:** No\n\n3. **PET-C**\n   - **Available Units:** 0\n   - **Reserved Units:** 0\n  ",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 798,
+      "total_tokens": 926,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6600785809569061,
+    "ttft_s": 0.020770846982486546,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Summary of Orders Needing Follow-Up**\n\nBased on the provided records:\n\n1. **PET-A (Product A)** - Available units: 12, Reserved units: 3\n   - No further action required as there is no pending prescription.\n\n2. **PET-B (Product B)** - Available units: 2, Reserved units: 2\n   - No further action required as there is no pending prescription.\n\n3. **PET-C (Product C)** - Available units: 0, Reserved units: 0\n   - No further action required as there is no pending prescription.\n\n4. **Order ORD-1",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 800,
+      "total_tokens": 928,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6619845440145582,
+    "ttft_s": 0.025618365965783596,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "**Callback Task List**\n\n1. **Order Confirmation**: Confirm that the prescription is still pending in the system.\n   - Workflow: Pharmacy Staff -> Order Confirmation\n\n2. **Prescription Clarification**: If the prescription is still pending, clarify it to ensure all necessary information is provided.\n   - Workflow: Pharmacy Staff -> Prescription Clarification\n\n3. **Review Prescriptions**: Review the prescription details to ensure they are accurate and complete.\n   - Workflow: Pharmacy Staff -> Review Prescriptions\n\n4. **Infer Medical Suitability**: Infer any medical suitability based on the current state of the prescription.\n   - Workflow: Pharmacy Staff -> Infer",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 796,
+      "total_tokens": 924,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.13106378901284188,
+    "ttft_s": 0.015888205962255597,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The reported discrepancies between available and reserved units indicate that some products have been used beyond their initial availability or reserved quantity.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 134,
+      "total_tokens": 158,
+      "completion_tokens": 24
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.14609179005492479,
+    "ttft_s": 0.014919646084308624,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The fictional pharmacy has completed its shift and needs to hand over the inventory of products PET-A, PET-B, and PET-C.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 135,
+      "total_tokens": 162,
+      "completion_tokens": 27
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.16891149803996086,
+    "ttft_s": 0.0207822349620983,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "PET-A and PET-B have the same amount of available units (12) but different amounts of reserved units (3 and 2 respectively). PET-C has",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 137,
+      "total_tokens": 169,
+      "completion_tokens": 32
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6555741340853274,
+    "ttft_s": 0.02068876300472766,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### Summary of Stock Exceptions\n\n#### 1. **PET-A (Product A)**\n   - **Available Units:** 12\n   - **Reserved Units:** 3\n   \n   **Explanation:**\n   - The inventory for Product A is currently at 12 units, which means it has been used up but still has some units available to be resold or sold.\n\n#### 2. **PET-B (Product B)**\n   - **Available Units:** 2\n   - **Reserved Units:** 2\n   \n   **Explanation:**\n   - The inventory for Product B is currently at 2 units, indicating that",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 141,
+      "total_tokens": 269,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6557869570096955,
+    "ttft_s": 0.023470205022022128,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### End-Shift Inventory Handoff\n\n#### Step 1: Review Current Stock Levels\nFirst, we need to review the current stock levels of each product in our fictional pharmacy.\n\n**Product PET-A:**\n- Available units: 12\n- Reserved units: 3\n\n**Product PET-B:**\n- Available units: 2\n- Reserved units: 2\n\n**Product PET-C:**\n- Available units: 0\n- Reserved units: 0\n\n#### Step 2: Determine Required Units for Each Product\nNext, we need to determine how many units of each product are required based on the current stock",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 142,
+      "total_tokens": 270,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6846832879818976,
+    "ttft_s": 0.02567871694918722,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### Summary of Inventory Operations\n\n#### Scenario Recap\nWe have three fictional products (PET-A, PET-B, and PET-C) in our inventory. The current state is as follows:\n\n- **Product PET-A**: Available units = 12, Reserved units = 3\n- **Product PET-B**: Available units = 2, Reserved units = 2\n- **Product PET-C**: Available units = 0, Reserved units = 0\n\nOur goal is to determine the current status of each product's inventory.\n\n#### Current Status Analysis\n1. **PET-A**:\n   - Available units: 12\n  ",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 144,
+      "total_tokens": 272,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.18501367897260934,
+    "ttft_s": 0.0267762130824849,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The fictitious stock records show that all products have been sold out and cannot be resold, indicating an urgent need to replenish inventory. The prescriptions are pending",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 787,
+      "total_tokens": 819,
+      "completion_tokens": 32
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.12361621495801955,
+    "ttft_s": 0.02660774695686996,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "No further action needed as all prescriptions have been confirmed and dispatched for ORD-100.",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 788,
+      "total_tokens": 808,
+      "completion_tokens": 20
+    },
+    "finish_reason": "stop",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.18321865401230752,
+    "ttft_s": 0.027099873987026513,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "The fictitious pharmacies have no available PET-A, PET-B, and PET-C products due to insufficient reserves. The prescriptions for these products are pending, and there",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 790,
+      "total_tokens": 822,
+      "completion_tokens": 32
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6536520459922031,
+    "ttft_s": 0.019191280007362366,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### Summary of Stock Exceptions\n\n#### Fictional Stock Records:\n\n1. **PET-A (Product):**\n   - **Available Units:** 12\n   - **Reserved Units:** 3\n   - **Workflow:** Pharmacy staff must confirm unresolved prescription details with the prescriber.\n\n2. **PET-B (Product):**\n   - **Available Units:** 2\n   - **Reserved Units:** 2\n   - **Workflow:** Pharmacy staff must confirm unresolved prescription details with the prescriber.\n\n3. **PET-C (Product):**\n   - **Available Units:** 0\n   - **Reserved Units:** ",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 794,
+      "total_tokens": 922,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.654424979002215,
+    "ttft_s": 0.02035336394328624,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### End-of-Shift Inventory Handoff\n\n#### **Current Stock Status**\n- **PET-A**: Available units = 12, Reserved units = 3\n- **PET-B**: Available units = 2, Reserved units = 2\n- **PET-C**: Available units = 0, Reserved units = 0\n\n#### **Workflow Details**\n1. **Pharmacy Staff Confirm Unresolved Prescription Details**:\n   - The pharmacy staff confirms that there is no pending prescription for PET-A, PET-B, or PET-C.\n\n2. **Prescription Clarification Pending**:\n   - The prescription is still pending in the system",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 795,
+      "total_tokens": 923,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  },
+  {
+    "status": "completed",
+    "http_status": 200,
+    "latency_s": 0.6446300320094451,
+    "ttft_s": 0.0198682980844751,
+    "dispatch_lag_s": 0,
+    "queue_wait_s": null,
+    "text": "### Summary of Stock Records\n\n#### PET-A (Product)\n- **Available Units:** 12\n- **Reserved Units:** 3\n\n#### PET-B (Product)\n- **Available Units:** 2\n- **Reserved Units:** 2\n\n#### PET-C (Product)\n- **Available Units:** 0\n- **Reserved Units:** 0\n\n### Scenario Description\n\nThe scenario involves a fictional pharmacy that is handling an order for three different products: PET-A, PET-B, and PET-C. The pharmacy has two types of stocks:\n\n1. **Reserved Units** - These are units that have been ordered but not yet",
+    "done": true,
+    "usage": {
+      "prompt_tokens": 797,
+      "total_tokens": 925,
+      "completion_tokens": 128
+    },
+    "finish_reason": "length",
+    "request_id": null
+  }
+]

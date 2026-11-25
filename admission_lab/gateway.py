@@ -187,6 +187,8 @@ def make_gateway(backend, model, concurrency=2, queue_limit=5,
                 # Narrow POC contract; arbitrary backend parameters are not forwarded.
                 body=dict(model=model,messages=messages,max_tokens=tokens,
                           stream=stream,temperature=0)
+                if stream:
+                    body['stream_options']={'include_usage':True}
                 admitted_at=time.monotonic()
                 decision=gate.acquire(queue_timeout, service_class, deadline_at)
                 event['queue_wait_s']=time.monotonic()-admitted_at

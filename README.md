@@ -8,9 +8,7 @@ How much work should a serving system accept when demand exceeds capacity? This 
 
 **November 6 update:** real inference, streaming through the gateway, and three paired overload trials are verified. The five-space queue lowered accepted-request latency but did not improve the all-offered timely completion rate (45.0% versus 46.7%). See [real GPU results](docs/REAL-GPU-RESULTS.md) and the [POC runbook](docs/VLLM-POC.md).
 
-**November 24 update:** [pet-pharmacy service contract](docs/PET-SERVICE-CONTRACT.md), class-aware FIFO/priority/aging dispatch, and [180 local policy comparisons](docs/PET-POLICY-RESULTS.md) are implemented. These new policy findings are simulation-only; new GPU validation is pending. The experiment exposes a responsiveness/fairness/deadline tradeoff rather than one universally best policy.
-
-**Deadline extension:** urgent staff tasks can now outrank customers in a configurable deadline window. [240 paired local comparisons](docs/PET-DEADLINE-RESULTS.md) show improved staff deadline success with costs to customer responsiveness and routine waiting. This hybrid gateway policy remains unvalidated on the GPU; 31 tests pass locally.
+**November 24 update:** the [pet-pharmacy service contract](docs/PET-SERVICE-CONTRACT.md) and FIFO, priority, aging, and deadline dispatch are implemented and evaluated in [simulation](docs/PET-DEADLINE-RESULTS.md) and [16 real-vLLM GPU trials](docs/PET-REAL-GPU-RESULTS.md). All 1,536 real-model requests completed. Priority gave 28.1% customer first-text success within 2 s but 0% staff deadline success; deadline escalation gave 22.1% and 39.5%, respectively. These compressed, fixed-concurrency trials expose a responsiveness/fairness/deadline tradeoff, not production SLA compliance. All 32 local tests pass; the GPU is stopped.
 
 ## Finding
 
@@ -91,9 +89,9 @@ lab-01/, lab-02/      preserved original learning experiments
 
 ## Why this matters for AI serving
 
-Interactive inference combines variable request lengths with finite compute. Accepting every request can create a queue of answers that arrive too late to be useful. This project isolates admission behavior before introducing inference-runtime complexity. A real model can batch concurrent sequences, has prefill/decode phases and memory constraints, and does not behave like a serial sleep worker. Those differences are precisely why a GPU validation milestone is still needed.
+Interactive inference combines variable request lengths with finite compute. Accepting every request can create a queue of answers that arrive too late to be useful. This project isolates admission behavior before introducing inference-runtime complexity. A real model can batch concurrent sequences, has prefill/decode phases and memory constraints, and does not behave like a serial sleep worker. The real GPU milestones measure those differences directly.
 
-The first fixed-capacity real-backend comparison is complete; its findings differ from the simulation. Next: broaden the workload, select an application objective, and evaluate priority or deadline-aware policies. Cancellation/resource reclamation remains unverified. Hold batching/runtime configuration fixed when attributing effects to admission control.
+Real-backend queue-limit and application-aware policy comparisons are complete. Next: design a fairness or capacity-reservation policy against the measured deadline baseline. Cancellation/resource reclamation remains unverified. Hold batching/runtime configuration fixed when attributing effects to admission control.
 
 ## Development
 

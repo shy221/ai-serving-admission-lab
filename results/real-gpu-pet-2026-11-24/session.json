@@ -1,0 +1,12 @@
+{
+  "provider": "Runpod",
+  "pod_id": "tu4xu76w6icqlu",
+  "gpu_count": 1,
+  "image": "vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "export_envelope_sha256": "8b7d1dc61b6851348afb79f4fe445feaff80e8e5826d22a3e89b4d523f721b84",
+  "export_file_count": 58,
+  "source_matches_local": true,
+  "pod_stopped_verified": true,
+  "idle_cost_per_hour_usd": 0
+}

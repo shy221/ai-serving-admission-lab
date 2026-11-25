@@ -62,6 +62,7 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(row['status'],'completed')
         self.assertEqual(row['text'],'fixture response')
         self.assertIsNotNone(row['ttft_s'])
+        self.assertEqual(row['usage'],{'prompt_tokens':7,'completion_tokens':2,'total_tokens':9})
         self.wait_idle()
         self.assertEqual(self.backend.calls[0]['messages'][0]['content'],'hello')
         with urlopen(self.base+'/metrics') as r:self.assertEqual(json.load(r)['outcomes']['completed'],1)

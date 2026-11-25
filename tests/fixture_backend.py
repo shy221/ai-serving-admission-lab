@@ -25,6 +25,10 @@ def fixture(delay=.02):
                     data=json.dumps({'choices':[{'delta':{'content':text}}]})
                     self.wfile.write(('data: '+data+'\n\n').encode());self.wfile.flush()
                     time.sleep(delay)
+                if body.get('stream_options',{}).get('include_usage'):
+                    usage={'prompt_tokens':7,'completion_tokens':2,'total_tokens':9}
+                    self.wfile.write(('data: '+json.dumps({'choices':[], 'usage':usage})+'\n\n').encode())
+                    self.wfile.flush()
                 if prompt!='truncate':
                     self.wfile.write(b'data: [DONE]\n\n');self.wfile.flush()
             else:

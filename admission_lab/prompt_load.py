@@ -16,9 +16,10 @@ def send(base,model,prompt,max_tokens=64,scheduled=None,timeout=120,service_clas
     start=time.monotonic()
     row=dict(status='error',http_status=None,latency_s=None,ttft_s=None,
              dispatch_lag_s=max(0,start-scheduled) if scheduled else 0,
-             queue_wait_s=None,text='',done=False)
+             queue_wait_s=None,text='',done=False,usage=None,finish_reason=None)
     body=dict(model=model,messages=[dict(role='user',content=prompt)],
-              max_tokens=max_tokens,stream=True,temperature=0)
+              max_tokens=max_tokens,stream=True,temperature=0,
+              stream_options={'include_usage':True})
     if service_class is not None:
         body['service_class']=service_class
     if deadline_at is not None:
@@ -43,7 +44,11 @@ def send(base,model,prompt,max_tokens=64,scheduled=None,timeout=120,service_clas
                 chunk=json.loads(data)
                 if 'error' in chunk:
                     raise ValueError('stream_error')
+                if chunk.get('usage') is not None:
+                    row['usage']=chunk['usage']
                 choices=chunk.get('choices',[])
+                if choices and choices[0].get('finish_reason') is not None:
+                    row['finish_reason']=choices[0]['finish_reason']
                 text=choices[0].get('delta',{}).get('content','') if choices else ''
                 if text:
                     if row['ttft_s'] is None:
