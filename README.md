@@ -10,6 +10,8 @@ How much work should a serving system accept when demand exceeds capacity? This 
 
 **November 24 update:** the [pet-pharmacy service contract](docs/PET-SERVICE-CONTRACT.md) and FIFO, priority, aging, and deadline dispatch are implemented and evaluated in [simulation](docs/PET-DEADLINE-RESULTS.md) and [16 real-vLLM GPU trials](docs/PET-REAL-GPU-RESULTS.md). All 1,536 real-model requests completed. Priority gave 28.1% customer first-text success within 2 s but 0% staff deadline success; deadline escalation gave 22.1% and 39.5%, respectively. These compressed, fixed-concurrency trials expose a responsiveness/fairness/deadline tradeoff, not production SLA compliance. All 32 local tests pass; the GPU is stopped.
 
+**November 28 update:** [BurstGPT public-trace preparation](docs/BURSTGPT-PREPARATION.md) is complete: a pinned 1.43-million-row source, six audited development/held-out windows, and AIPerf 0.14.0 protocol verification through direct and gateway routes. This milestone is local preparation, not a new GPU performance result.
+
 ## Finding
 
 Across 100 service-length sequences, with a three-second deadline:

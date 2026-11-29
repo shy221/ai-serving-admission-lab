@@ -1,0 +1,118 @@
+{
+  "execution": "http-fixture-not-inference",
+  "aiperf_version": "0.14.0",
+  "source_sha256": "e0153467ab0149d30490b51f548c9a76c8ccade591f15afb68dbdb5935bc7ed8",
+  "smoke_time_scale": 0.001,
+  "requests_per_route": 8,
+  "routes": {
+    "direct": {
+      "returncode": 0,
+      "offered": 8,
+      "received": 8,
+      "input_target": [
+        3208,
+        2155,
+        3254,
+        2151,
+        2170,
+        2682,
+        2142,
+        2163
+      ],
+      "actual_templated_input_tokens": [
+        3237,
+        2184,
+        3283,
+        2180,
+        2199,
+        2711,
+        2171,
+        2192
+      ],
+      "actual_bare_input_tokens": [
+        3208,
+        2155,
+        3254,
+        2151,
+        2170,
+        2682,
+        2142,
+        2163
+      ],
+      "bare_input_lengths_match_as_multiset": true,
+      "output_caps": [
+        363,
+        149,
+        292,
+        120,
+        217,
+        171,
+        62,
+        313
+      ],
+      "forced_output_control": true,
+      "payload_set_sha256": "7e0b78765a5a0dcd334ff4df45ffd4621b3304a73dc14bc9b1b0fbb4af2b7d66",
+      "max_credit_to_dispatch_s": 0.002356188,
+      "prompt_set_sha256": "867b5453a0131a112d800adad5be5823539104372ff7720613ff6a3b83a2f8a4"
+    },
+    "gateway": {
+      "returncode": 0,
+      "offered": 8,
+      "received": 8,
+      "input_target": [
+        3208,
+        2155,
+        3254,
+        2151,
+        2170,
+        2682,
+        2142,
+        2163
+      ],
+      "actual_templated_input_tokens": [
+        3237,
+        2184,
+        2180,
+        3283,
+        2199,
+        2711,
+        2171,
+        2192
+      ],
+      "actual_bare_input_tokens": [
+        3208,
+        2155,
+        2151,
+        3254,
+        2170,
+        2682,
+        2142,
+        2163
+      ],
+      "bare_input_lengths_match_as_multiset": true,
+      "output_caps": [
+        363,
+        149,
+        120,
+        292,
+        217,
+        171,
+        62,
+        313
+      ],
+      "forced_output_control": true,
+      "payload_set_sha256": "7e0b78765a5a0dcd334ff4df45ffd4621b3304a73dc14bc9b1b0fbb4af2b7d66",
+      "max_credit_to_dispatch_s": 0.001358938,
+      "prompt_set_sha256": "867b5453a0131a112d800adad5be5823539104372ff7720613ff6a3b83a2f8a4"
+    }
+  },
+  "gateway_idle": {
+    "active": 0,
+    "waiting": 0,
+    "concurrency": 2,
+    "queue_limit": 128,
+    "policy": "fifo",
+    "aging_interval_s": 450.0,
+    "deadline_window_s": 60.0
+  }
+}

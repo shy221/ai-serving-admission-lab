@@ -1,0 +1,233 @@
+[
+  {
+    "source_line": 1261627,
+    "timestamp": 4916432.0,
+    "model": "ChatGPT",
+    "input_tokens": 799,
+    "output_tokens": 139,
+    "total_tokens": 938,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 32.0
+  },
+  {
+    "source_line": 1261628,
+    "timestamp": 4916433.0,
+    "model": "ChatGPT",
+    "input_tokens": 64,
+    "output_tokens": 88,
+    "total_tokens": 152,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 33.0
+  },
+  {
+    "source_line": 1261633,
+    "timestamp": 4916453.0,
+    "model": "ChatGPT",
+    "input_tokens": 69,
+    "output_tokens": 62,
+    "total_tokens": 131,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 53.0
+  },
+  {
+    "source_line": 1261635,
+    "timestamp": 4916457.0,
+    "model": "ChatGPT",
+    "input_tokens": 799,
+    "output_tokens": 189,
+    "total_tokens": 988,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 57.0
+  },
+  {
+    "source_line": 1261636,
+    "timestamp": 4916459.0,
+    "model": "ChatGPT",
+    "input_tokens": 54,
+    "output_tokens": 182,
+    "total_tokens": 236,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 59.0
+  },
+  {
+    "source_line": 1261638,
+    "timestamp": 4916473.0,
+    "model": "ChatGPT",
+    "input_tokens": 543,
+    "output_tokens": 147,
+    "total_tokens": 690,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 73.0
+  },
+  {
+    "source_line": 1261640,
+    "timestamp": 4916475.0,
+    "model": "ChatGPT",
+    "input_tokens": 61,
+    "output_tokens": 60,
+    "total_tokens": 121,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 75.0
+  },
+  {
+    "source_line": 1261641,
+    "timestamp": 4916482.0,
+    "model": "ChatGPT",
+    "input_tokens": 543,
+    "output_tokens": 130,
+    "total_tokens": 673,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 82.0
+  },
+  {
+    "source_line": 1261642,
+    "timestamp": 4916483.0,
+    "model": "ChatGPT",
+    "input_tokens": 39,
+    "output_tokens": 185,
+    "total_tokens": 224,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 83.0
+  },
+  {
+    "source_line": 1261644,
+    "timestamp": 4916486.0,
+    "model": "ChatGPT",
+    "input_tokens": 799,
+    "output_tokens": 177,
+    "total_tokens": 976,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 86.0
+  },
+  {
+    "source_line": 1261645,
+    "timestamp": 4916487.0,
+    "model": "ChatGPT",
+    "input_tokens": 76,
+    "output_tokens": 333,
+    "total_tokens": 409,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 87.0
+  },
+  {
+    "source_line": 1261648,
+    "timestamp": 4916516.0,
+    "model": "ChatGPT",
+    "input_tokens": 543,
+    "output_tokens": 177,
+    "total_tokens": 720,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 116.0
+  },
+  {
+    "source_line": 1261650,
+    "timestamp": 4916518.0,
+    "model": "ChatGPT",
+    "input_tokens": 50,
+    "output_tokens": 60,
+    "total_tokens": 110,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 118.0
+  },
+  {
+    "source_line": 1261653,
+    "timestamp": 4916528.0,
+    "model": "ChatGPT",
+    "input_tokens": 799,
+    "output_tokens": 99,
+    "total_tokens": 898,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 128.0
+  },
+  {
+    "source_line": 1261654,
+    "timestamp": 4916529.0,
+    "model": "ChatGPT",
+    "input_tokens": 69,
+    "output_tokens": 75,
+    "total_tokens": 144,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 129.0
+  },
+  {
+    "source_line": 1261656,
+    "timestamp": 4916532.0,
+    "model": "ChatGPT",
+    "input_tokens": 543,
+    "output_tokens": 165,
+    "total_tokens": 708,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 132.0
+  },
+  {
+    "source_line": 1261657,
+    "timestamp": 4916533.0,
+    "model": "ChatGPT",
+    "input_tokens": 217,
+    "output_tokens": 146,
+    "total_tokens": 363,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 133.0
+  },
+  {
+    "source_line": 1261659,
+    "timestamp": 4916545.0,
+    "model": "ChatGPT",
+    "input_tokens": 799,
+    "output_tokens": 102,
+    "total_tokens": 901,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 145.0
+  },
+  {
+    "source_line": 1261661,
+    "timestamp": 4916547.0,
+    "model": "ChatGPT",
+    "input_tokens": 61,
+    "output_tokens": 63,
+    "total_tokens": 124,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 147.0
+  },
+  {
+    "source_line": 1261662,
+    "timestamp": 4916588.0,
+    "model": "ChatGPT",
+    "input_tokens": 543,
+    "output_tokens": 148,
+    "total_tokens": 691,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 188.0
+  },
+  {
+    "source_line": 1261663,
+    "timestamp": 4916590.0,
+    "model": "ChatGPT",
+    "input_tokens": 100,
+    "output_tokens": 74,
+    "total_tokens": 174,
+    "log_type": "API log",
+    "replay_exclusion": null,
+    "relative_arrival_s": 190.0
+  }
+]

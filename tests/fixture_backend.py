@@ -22,12 +22,16 @@ def fixture(delay=.02):
             self.end_headers()
             if body['stream']:
                 for text in ['fixture ', 'response']:
-                    data=json.dumps({'choices':[{'delta':{'content':text}}]})
+                    data=json.dumps({'id':'fixture','object':'chat.completion.chunk',
+                        'created':0,'model':'thesis-model',
+                        'choices':[{'index':0,'delta':{'content':text},'finish_reason':None}]})
                     self.wfile.write(('data: '+data+'\n\n').encode());self.wfile.flush()
                     time.sleep(delay)
                 if body.get('stream_options',{}).get('include_usage'):
                     usage={'prompt_tokens':7,'completion_tokens':2,'total_tokens':9}
-                    self.wfile.write(('data: '+json.dumps({'choices':[], 'usage':usage})+'\n\n').encode())
+                    self.wfile.write(('data: '+json.dumps({'id':'fixture',
+                        'object':'chat.completion.chunk','created':0,'model':'thesis-model',
+                        'choices':[], 'usage':usage})+'\n\n').encode())
                     self.wfile.flush()
                 if prompt!='truncate':
                     self.wfile.write(b'data: [DONE]\n\n');self.wfile.flush()

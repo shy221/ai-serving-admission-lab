@@ -74,6 +74,17 @@ class GatewayTests(unittest.TestCase):
             with self.assertRaises(HTTPError) as exc:
                 urlopen(Request(self.base+'/v1/chat/completions',data=json.dumps(payload).encode()))
             self.assertEqual(exc.exception.code,400)
+    def test_trace_output_control_is_validated_and_forwarded(self):
+        payload={'messages':[{'role':'user','content':'trace'}],
+                 'max_tokens':17,'stream':True,'ignore_eos':True}
+        with urlopen(Request(self.base+'/v1/chat/completions',data=json.dumps(payload).encode())) as response:
+            response.read()
+        self.assertTrue(self.backend.calls[-1]['ignore_eos'])
+        self.assertEqual(self.backend.calls[-1]['max_tokens'],17)
+        payload['ignore_eos']='true'
+        with self.assertRaises(HTTPError) as exc:
+            urlopen(Request(self.base+'/v1/chat/completions',data=json.dumps(payload).encode()))
+        self.assertEqual(exc.exception.code,400)
     def test_backend_failure_releases_slot(self):
         self.assertEqual(send(self.base,'thesis-model','fail')['http_status'],502)
         self.wait_idle()

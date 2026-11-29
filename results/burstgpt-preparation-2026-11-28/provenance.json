@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/HPMLL/BurstGPT",
+  "commit": "d895a53bb7b8ec137d0d2fe203b335835a78c10a",
+  "source_file": "data/BurstGPT_1.csv",
+  "source_sha256": "46fc9480ef0b748ecb2b51d512ff08c196b031782cbe6f78e28044d768e86d5a",
+  "license": "CC-BY-4.0",
+  "authors": "Yuxin Wang et al.",
+  "doi": "10.48550/arXiv.2401.17644",
+  "transformations": "ChatGPT API-log cohort; exclude zero-length input/output, output >1024, input+output >4000; retain lengths, rebase times to five-minute boundary; temporal split at 3688800 seconds; full audit sidecars",
+  "inference_executed": false
+}

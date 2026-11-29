@@ -172,6 +172,9 @@ def make_gateway(backend, model, concurrency=2, queue_limit=5,
                 stream=payload.get('stream',False)
                 if type(stream) is not bool:
                     raise ValueError('stream must be boolean')
+                ignore_eos=payload.get('ignore_eos',False)
+                if type(ignore_eos) is not bool:
+                    raise ValueError('ignore_eos must be boolean')
                 service_class=payload.get('service_class','customer')
                 if not isinstance(service_class,str) or service_class not in CLASSES:
                     raise ValueError('unknown service_class')
@@ -189,6 +192,9 @@ def make_gateway(backend, model, concurrency=2, queue_limit=5,
                           stream=stream,temperature=0)
                 if stream:
                     body['stream_options']={'include_usage':True}
+                if ignore_eos:
+                    # Opt-in trace replay control: run to the requested token cap.
+                    body['ignore_eos']=True
                 admitted_at=time.monotonic()
                 decision=gate.acquire(queue_timeout, service_class, deadline_at)
                 event['queue_wait_s']=time.monotonic()-admitted_at

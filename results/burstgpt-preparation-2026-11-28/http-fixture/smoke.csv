@@ -1,0 +1,9 @@
+Timestamp,Model,Request tokens,Response tokens,Total tokens,Log Type
+0.0,ChatGPT,3208,363,3571,API log
+0.001,ChatGPT,2155,149,2304,API log
+0.005,ChatGPT,3254,292,3546,API log
+0.006,ChatGPT,2151,120,2271,API log
+0.008,ChatGPT,2170,217,2387,API log
+0.015,ChatGPT,2682,171,2853,API log
+0.018,ChatGPT,2142,62,2204,API log
+0.02,ChatGPT,2163,313,2476,API log
