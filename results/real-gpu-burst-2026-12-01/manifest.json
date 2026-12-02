@@ -1,0 +1,21 @@
+{
+  "run_id": "real-gpu-burst-2026-12-01",
+  "status": "complete_at_user_requested_early_stop",
+  "window_id": 2896,
+  "source_start_s": 868800,
+  "source_end_s": 869100,
+  "arrival_scale": 1,
+  "requests_per_trial": 977,
+  "policy": "fifo",
+  "intervention": "gateway full-response concurrency cap 2 to 8",
+  "completed_trials": 5,
+  "offers": 4885,
+  "completed": 4801,
+  "rejected_429": 84,
+  "heldout_evaluated": false,
+  "image": "vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34",
+  "runtime_config": "config.json",
+  "source_inventory": "../burstgpt-preparation-2026-11-28/inspection.json",
+  "analysis_command": "python3 -m admission_lab.burst_analysis results/real-gpu-burst-2026-12-01",
+  "gpu_final_state": "Not running; $0.00/hr verified in Runpod UI"
+}

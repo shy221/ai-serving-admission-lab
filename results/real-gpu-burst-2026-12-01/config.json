@@ -1,0 +1,28 @@
+{
+  "execution": "real-gpu-aiperf",
+  "started_utc": "2026-12-02T00:54:20.781060+00:00",
+  "source_sha256": "75c8a969a60368a34a682fbb196981f3e9e204e50c65a6857689c04fa05f2522",
+  "preflight_sha256": "6cbfd32c083d549d7f9015779fe6b9e574d090f1f5a718b47eaa2c372460c913",
+  "requests_per_trial": 977,
+  "repeats": 2,
+  "arrival_scale": 1,
+  "prefix_caching": "disabled for all routes",
+  "queue_limit": 128,
+  "queue_timeout_s": 120,
+  "upstream_timeout_s": 90,
+  "model": "thesis-model",
+  "backend": "http://127.0.0.1:8000",
+  "tokenizer": "/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+  "aiperf_version": "0.14.0",
+  "source_sha256_by_file": {
+    "__init__.py": "05ce09731b1e90f074ce914cddacb5bbd22ecc8c53abdfd49c0def31f70be7c2",
+    "gateway.py": "7ff0640b460b116a231a7517272914ed7e83270a0dcb8e4851be16e90f5a4b01",
+    "policies.py": "2099ffdc38ade5aae950f9c60d510735f6336dc18a7a4da2c34932175fa379f7",
+    "burst_gpu.py": "053f49487288afc8b89cf7ef60c4518f226703fba444245ab02ceea487d646e2"
+  },
+  "hardware": "NVIDIA L4, 595.112.07, 23034 MiB",
+  "vllm_processes": [
+    "/sbin/docker-init -- vllm serve --model Qwen/Qwen2.5-0.5B-Instruct --revision 7ae557604adf67be50417f59c2c2f167def9a775 --served-model-name thesis-model --host 127.0.0.1 --port 8000 --max-model-len 4096 --max-num-seqs 8 --gpu-memory-utilization 0.80 --no-enable-prefix-caching",
+    "/usr/bin/python3 /usr/local/bin/vllm serve --model Qwen/Qwen2.5-0.5B-Instruct --revision 7ae557604adf67be50417f59c2c2f167def9a775 --served-model-name thesis-model --host 127.0.0.1 --port 8000 --max-model-len 4096 --max-num-seqs 8 --gpu-memory-utilization 0.80 --no-enable-prefix-caching"
+  ]
+}

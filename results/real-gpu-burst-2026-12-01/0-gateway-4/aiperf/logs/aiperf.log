@@ -1,0 +1,209 @@
+2026-12-02 01:05:27.553 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-12-02 01:05:27.557 - aiperf.config.resolution.resolvers - INFO - [OK] Tokenizer /root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775 detected
+2026-12-02 01:05:27.557 - aiperf.config.resolution.resolvers - INFO - 1 tokenizer validated | 0.0s
+2026-12-02 01:05:27.557 - aiperf.config.resolution.resolvers - INFO - HF offline mode already set, skipping cache warming
+2026-12-02 01:05:27.809 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-12-02 01:05:27.809 - system_controller - INFO - Server metrics disabled via --no-server-metrics
+2026-12-02 01:05:27.829 - OTelMetricsResultsProcessor_76a611d9 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-12-02 01:05:27.830 - RecordExportJSONLWriter_e5609571 - INFO - Record metrics export enabled: /tmp/burst-baseline/results-baseline/0-gateway-4/aiperf/profile_export.jsonl
+2026-12-02 01:05:27.836 - _ServiceRegistry - INFO - Registered: Worker_Manager ('worker_manager') [0/0]
+2026-12-02 01:05:27.836 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-02 01:05:27.843 - _ServiceRegistry - INFO - Registered: Dataset_Manager ('dataset_manager') [0/0]
+2026-12-02 01:05:27.843 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-02 01:05:27.856 - RawRecordWriterProcessor_b4937e30 - INFO - RawRecordWriter initialized: /tmp/burst-baseline/results-baseline/0-gateway-4/aiperf/raw_records/raw_records_record_processor_219ecb1b.jsonl - FULL request/response data will be exported (files may be large)
+2026-12-02 01:05:27.859 - OutputsJsonRecordProcessor_2a18817d - INFO - OutputsJsonRecordProcessor initialized: /tmp/burst-baseline/results-baseline/0-gateway-4/aiperf/output_fragments/output_fragments_record_processor_219ecb1b.jsonl
+2026-12-02 01:05:27.863 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_219ecb1b') [0/0]
+2026-12-02 01:05:27.863 - system_controller - INFO - Registered Record Processor (id: 'record_processor_219ecb1b')
+2026-12-02 01:05:27.863 - _ServiceRegistry - INFO - Registered: Records_Manager ('records_manager') [0/0]
+2026-12-02 01:05:27.863 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-02 01:05:27.924 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-02 01:05:27.954 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-02 01:05:27.962 - system_controller - INFO - Registered Record Processor (id: 'record_processor_219ecb1b')
+2026-12-02 01:05:27.966 - _ServiceRegistry - INFO - Registered: Timing_Manager ('timing_manager') [0/0]
+2026-12-02 01:05:27.966 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-02 01:05:27.966 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-02 01:05:27.977 - _ServiceRegistry - INFO - Registered: Worker ('worker_1c207f60') [0/0]
+2026-12-02 01:05:27.977 - system_controller - INFO - Registered Worker (id: 'worker_1c207f60')
+2026-12-02 01:05:28.078 - system_controller - INFO - Registered Worker (id: 'worker_1c207f60')
+2026-12-02 01:05:28.310 - system_controller - INFO - System state: initializing -> configuring
+2026-12-02 01:05:28.311 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-12-02 01:05:28.311 - system_controller - INFO - Configuring all services to start profiling
+2026-12-02 01:05:28.312 - InferenceResultParser_5794d5ce - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-12-02 01:05:28.314 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-12-02 01:05:28.406 - dataset_manager - INFO - Memory-mapped dataset cache HIT (key=be6ac6a09455cae37f40ed6413a0b4cf); skipping tokenizer + composer.
+2026-12-02 01:05:28.407 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file dataset.dat via hardlink in 0.000s (0.00 GiB)
+2026-12-02 01:05:28.407 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB)
+2026-12-02 01:05:28.407 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=0.00 GiB, index=0.00 GiB)
+2026-12-02 01:05:28.424 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 977, unique turn count: 977
+2026-12-02 01:05:28.442 - PhaseOrchestrator_2710b47f - INFO - Initialized 1 phase(s): ['Profiling']
+2026-12-02 01:05:28.601 - dataset_manager - INFO - Dataset client initialized and freed 0 conversations from memory
+2026-12-02 01:05:29.292 - InferenceResultParser_5794d5ce - INFO - Initialized tokenizers: {'thesis-model': {'class': 'Qwen2Tokenizer', 'name_or_path': '/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775'}} in 0.98 seconds
+2026-12-02 01:05:29.293 - system_controller - INFO - All services configured in 0.98 seconds
+2026-12-02 01:05:29.294 - system_controller - INFO - System state: configuring -> ready
+2026-12-02 01:05:29.294 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-12-02 01:05:29.296 - system_controller - INFO - All services started profiling successfully
+2026-12-02 01:05:29.297 - system_controller - INFO - System state: ready -> profiling
+2026-12-02 01:05:29.297 - system_controller - INFO - AIPerf System is PROFILING
+2026-12-02 01:05:29.297 - system_controller - INFO - Waiting for result domains: profile
+2026-12-02 01:05:29.301 - FixedScheduleTiming - INFO - Built schedule with 977 timestamps, zero_ms=0, auto_offset=True
+2026-12-02 01:05:29.301 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 977 requests, 977 sessions
+2026-12-02 01:05:29.303 - records_manager - INFO - Credit phase start: profiling
+2026-12-02 01:05:30.154 - records_manager - WARNING - Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default).
+2026-12-02 01:05:30.155 - MetricsAccumulator_2f895582 - WARNING - Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default).
+2026-12-02 01:05:32.131 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 148 tokens (requested 156, diff -5.1%)
+2026-12-02 01:05:35.981 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 117 tokens (requested 126, diff -7.1%)
+2026-12-02 01:05:39.105 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 142 tokens (requested 151, diff -6.0%)
+2026-12-02 01:05:40.093 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 287 tokens (requested 339, diff -15.3%)
+2026-12-02 01:05:44.031 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 128 tokens (requested 137, diff -6.6%)
+2026-12-02 01:05:46.900 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 105 tokens (requested 111, diff -5.4%)
+2026-12-02 01:05:48.974 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 113 tokens (requested 125, diff -9.6%)
+2026-12-02 01:05:51.990 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 116 tokens (requested 128, diff -9.4%)
+2026-12-02 01:05:57.996 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 119 tokens (requested 126, diff -5.6%)
+2026-12-02 01:05:58.040 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 128 tokens (requested 136, diff -5.9%)
+2026-12-02 01:06:06.015 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 114 tokens (requested 132, diff -13.6%)
+2026-12-02 01:06:06.983 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 117 tokens (requested 126, diff -7.1%)
+2026-12-02 01:06:10.006 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 119 tokens (requested 130, diff -8.5%)
+2026-12-02 01:06:10.174 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 150 tokens (requested 161, diff -6.8%)
+2026-12-02 01:06:20.163 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 148 tokens (requested 160, diff -7.5%)
+2026-12-02 01:06:20.926 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 109 tokens (requested 115, diff -5.2%)
+2026-12-02 01:06:25.137 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 143 tokens (requested 155, diff -7.7%)
+2026-12-02 01:06:27.086 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 140 tokens (requested 148, diff -5.4%)
+2026-12-02 01:06:29.480 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 109 tokens (requested 115, diff -5.2%)
+2026-12-02 01:06:32.915 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 110 tokens (requested 116, diff -5.2%)
+2026-12-02 01:06:40.047 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 131 tokens (requested 140, diff -6.4%)
+2026-12-02 01:06:40.868 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 96 tokens (requested 102, diff -5.9%)
+2026-12-02 01:06:43.910 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 108 tokens (requested 114, diff -5.3%)
+2026-12-02 01:06:46.035 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 139, diff -5.0%)
+2026-12-02 01:06:48.123 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 145 tokens (requested 154, diff -5.8%)
+2026-12-02 01:06:49.205 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 154 tokens (requested 171, diff -9.9%)
+2026-12-02 01:06:49.879 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 99 tokens (requested 105, diff -5.7%)
+2026-12-02 01:06:49.911 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 105 tokens (requested 111, diff -5.4%)
+2026-12-02 01:06:51.277 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 118 tokens (requested 126, diff -6.3%)
+2026-12-02 01:06:53.948 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 113 tokens (requested 119, diff -5.0%)
+2026-12-02 01:06:54.918 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 151 tokens (requested 163, diff -7.4%)
+2026-12-02 01:06:55.076 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 136 tokens (requested 145, diff -6.2%)
+2026-12-02 01:06:56.108 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 148 tokens (requested 156, diff -5.1%)
+2026-12-02 01:06:58.055 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 161 tokens (requested 170, diff -5.3%)
+2026-12-02 01:07:04.222 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 161 tokens (requested 170, diff -5.3%)
+2026-12-02 01:07:08.114 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 139 tokens (requested 151, diff -7.9%)
+2026-12-02 01:07:09.110 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 144 tokens (requested 152, diff -5.3%)
+2026-12-02 01:07:09.952 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 113 tokens (requested 119, diff -5.0%)
+2026-12-02 01:07:10.023 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 125 tokens (requested 134, diff -6.7%)
+2026-12-02 01:07:12.068 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 137 tokens (requested 146, diff -6.2%)
+2026-12-02 01:07:13.036 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 126 tokens (requested 135, diff -6.7%)
+2026-12-02 01:07:13.951 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 111 tokens (requested 123, diff -9.8%)
+2026-12-02 01:07:16.920 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 107 tokens (requested 116, diff -7.8%)
+2026-12-02 01:07:18.166 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 151 tokens (requested 160, diff -5.6%)
+2026-12-02 01:07:20.056 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 127 tokens (requested 140, diff -9.3%)
+2026-12-02 01:07:28.038 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 141, diff -6.4%)
+2026-12-02 01:07:31.048 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 127 tokens (requested 136, diff -6.6%)
+2026-12-02 01:07:33.094 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 147, diff -10.2%)
+2026-12-02 01:07:36.012 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 122 tokens (requested 131, diff -6.9%)
+2026-12-02 01:07:37.097 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 141 tokens (requested 149, diff -5.4%)
+2026-12-02 01:07:38.081 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 136 tokens (requested 145, diff -6.2%)
+2026-12-02 01:07:39.035 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 141, diff -6.4%)
+2026-12-02 01:07:40.059 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 131 tokens (requested 140, diff -6.4%)
+2026-12-02 01:07:44.999 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 107 tokens (requested 128, diff -16.4%)
+2026-12-02 01:07:45.656 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 113 tokens (requested 122, diff -7.4%)
+2026-12-02 01:07:46.334 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 129, diff -7.0%)
+2026-12-02 01:07:47.041 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 129 tokens (requested 141, diff -8.5%)
+2026-12-02 01:07:48.044 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 126 tokens (requested 138, diff -8.7%)
+2026-12-02 01:07:48.999 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 129, diff -7.0%)
+2026-12-02 01:07:49.966 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 115 tokens (requested 124, diff -7.3%)
+2026-12-02 01:07:50.944 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 108 tokens (requested 117, diff -7.7%)
+2026-12-02 01:07:51.104 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 140 tokens (requested 149, diff -6.0%)
+2026-12-02 01:07:58.053 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 126 tokens (requested 136, diff -7.4%)
+2026-12-02 01:08:04.110 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 140 tokens (requested 152, diff -7.9%)
+2026-12-02 01:08:07.605 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 109 tokens (requested 115, diff -5.2%)
+2026-12-02 01:08:09.089 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 136 tokens (requested 148, diff -8.1%)
+2026-12-02 01:08:09.645 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 106 tokens (requested 112, diff -5.4%)
+2026-12-02 01:08:10.064 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 141, diff -6.4%)
+2026-12-02 01:08:15.239 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 167 tokens (requested 176, diff -5.1%)
+2026-12-02 01:08:18.126 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 145 tokens (requested 154, diff -5.8%)
+2026-12-02 01:08:21.185 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 160 tokens (requested 169, diff -5.3%)
+2026-12-02 01:08:24.059 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 141, diff -6.4%)
+2026-12-02 01:08:26.918 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 106 tokens (requested 112, diff -5.4%)
+2026-12-02 01:08:33.005 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 122 tokens (requested 131, diff -6.9%)
+2026-12-02 01:08:33.946 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 111 tokens (requested 117, diff -5.1%)
+2026-12-02 01:08:35.151 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 115 tokens (requested 130, diff -11.5%)
+2026-12-02 01:08:36.923 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 101 tokens (requested 113, diff -10.6%)
+2026-12-02 01:08:38.952 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 108 tokens (requested 120, diff -10.0%)
+2026-12-02 01:08:39.085 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 135 tokens (requested 144, diff -6.2%)
+2026-12-02 01:08:39.792 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 139 tokens (requested 151, diff -7.9%)
+2026-12-02 01:08:40.940 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 112 tokens (requested 118, diff -5.1%)
+2026-12-02 01:08:42.678 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 115 tokens (requested 124, diff -7.3%)
+2026-12-02 01:08:43.128 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 146 tokens (requested 155, diff -5.8%)
+2026-12-02 01:08:43.398 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 128 tokens (requested 137, diff -6.6%)
+2026-12-02 01:08:45.192 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 163 tokens (requested 172, diff -5.2%)
+2026-12-02 01:08:50.359 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 185 tokens (requested 196, diff -5.6%)
+2026-12-02 01:08:54.020 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 125 tokens (requested 137, diff -8.8%)
+2026-12-02 01:08:54.914 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 106 tokens (requested 112, diff -5.4%)
+2026-12-02 01:08:55.075 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 136 tokens (requested 145, diff -6.2%)
+2026-12-02 01:08:56.071 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 137 tokens (requested 145, diff -5.5%)
+2026-12-02 01:08:58.642 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 125 tokens (requested 137, diff -8.8%)
+2026-12-02 01:09:00.069 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 124 tokens (requested 144, diff -13.9%)
+2026-12-02 01:09:03.073 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 141, diff -6.4%)
+2026-12-02 01:09:04.111 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 137 tokens (requested 152, diff -9.9%)
+2026-12-02 01:09:04.971 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 113 tokens (requested 124, diff -8.9%)
+2026-12-02 01:09:05.115 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 141 tokens (requested 152, diff -7.2%)
+2026-12-02 01:09:06.249 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 166 tokens (requested 175, diff -5.1%)
+2026-12-02 01:09:13.067 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 131 tokens (requested 143, diff -8.4%)
+2026-12-02 01:09:16.103 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 124 tokens (requested 148, diff -16.2%)
+2026-12-02 01:09:18.058 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 133 tokens (requested 142, diff -6.3%)
+2026-12-02 01:09:25.103 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 135 tokens (requested 150, diff -10.0%)
+2026-12-02 01:09:26.225 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 170 tokens (requested 179, diff -5.0%)
+2026-12-02 01:09:26.910 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 109 tokens (requested 115, diff -5.2%)
+2026-12-02 01:09:29.018 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 132, diff -9.1%)
+2026-12-02 01:09:29.299 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 175 tokens (requested 187, diff -6.4%)
+2026-12-02 01:09:31.929 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 106 tokens (requested 115, diff -7.8%)
+2026-12-02 01:09:34.192 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 151 tokens (requested 163, diff -7.4%)
+2026-12-02 01:09:35.480 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 101 tokens (requested 122, diff -17.2%)
+2026-12-02 01:09:37.869 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 97 tokens (requested 106, diff -8.5%)
+2026-12-02 01:09:40.781 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 129 tokens (requested 137, diff -5.8%)
+2026-12-02 01:09:45.116 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 138 tokens (requested 150, diff -8.0%)
+2026-12-02 01:09:48.008 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 130, diff -7.7%)
+2026-12-02 01:09:48.618 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 108 tokens (requested 114, diff -5.3%)
+2026-12-02 01:09:49.985 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 117 tokens (requested 128, diff -8.6%)
+2026-12-02 01:09:50.108 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 144 tokens (requested 153, diff -5.9%)
+2026-12-02 01:09:51.916 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 107 tokens (requested 113, diff -5.3%)
+2026-12-02 01:09:52.125 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 144 tokens (requested 152, diff -5.3%)
+2026-12-02 01:09:58.106 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 138 tokens (requested 147, diff -6.1%)
+2026-12-02 01:09:58.806 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 130 tokens (requested 139, diff -6.5%)
+2026-12-02 01:10:01.983 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 117 tokens (requested 126, diff -7.1%)
+2026-12-02 01:10:04.211 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 162 tokens (requested 171, diff -5.3%)
+2026-12-02 01:10:04.985 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 128, diff -6.2%)
+2026-12-02 01:10:06.952 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 110 tokens (requested 117, diff -6.0%)
+2026-12-02 01:10:09.013 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 132, diff -9.1%)
+2026-12-02 01:10:10.056 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 129 tokens (requested 141, diff -8.5%)
+2026-12-02 01:10:10.753 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 253 tokens (requested 274, diff -7.7%)
+2026-12-02 01:10:11.136 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 143 tokens (requested 153, diff -6.5%)
+2026-12-02 01:10:13.031 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 129 tokens (requested 136, diff -5.1%)
+2026-12-02 01:10:13.987 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 111 tokens (requested 126, diff -11.9%)
+2026-12-02 01:10:16.006 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 119 tokens (requested 131, diff -9.2%)
+2026-12-02 01:10:19.022 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 118 tokens (requested 127, diff -7.1%)
+2026-12-02 01:10:22.107 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 141 tokens (requested 153, diff -7.8%)
+2026-12-02 01:10:24.096 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 140 tokens (requested 149, diff -6.0%)
+2026-12-02 01:10:27.036 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 126 tokens (requested 138, diff -8.7%)
+2026-12-02 01:10:27.187 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 159 tokens (requested 168, diff -5.4%)
+2026-12-02 01:10:28.302 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=977, completed=972, in_flight=5 | sessions: sent=977, completed=972
+2026-12-02 01:10:28.304 - records_manager - INFO - Sent 977 requests. Waiting for all to complete...
+2026-12-02 01:10:29.054 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 132 tokens (requested 141, diff -6.4%)
+2026-12-02 01:10:29.631 - PhaseRunner - NOTICE - Phase profiling (profiling) complete | completed=977, cancelled=0, errors=0 | sessions: completed=977, cancelled=0 | elapsed=300.33s
+2026-12-02 01:10:29.631 - PhaseOrchestrator_2710b47f - NOTICE - All credits completed
+2026-12-02 01:10:29.632 - records_manager - INFO - Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1796173529301629351, sent_end_ns=1796173828302756138, requests_end_ns=1796173829631114453, baseline_start_ns=1796173529301615720, baseline_end_ns=1796173829631134494, total_expected_requests=977, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=977, final_requests_cancelled=0, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=False, grace_period_timeout_triggered=False, was_cancelled=False, sessions_ended_on_truncation=0, turns_skipped_on_truncation=0, records_end_ns=None, success_records=976, error_records=0)
+2026-12-02 01:10:29.632 - system_controller - INFO - Received credits complete from 'timing_manager'
+2026-12-02 01:10:29.632 - records_manager - NOTICE - All requests have completed, please wait for the results to be processed (currently 976 of 977 records processed)...
+2026-12-02 01:10:29.632 - system_controller - INFO - System state: profiling -> processing
+2026-12-02 01:10:29.632 - records_manager - INFO - All credits complete, please wait for the results to be processed...
+2026-12-02 01:10:29.640 - records_manager - INFO - Processed 977 valid requests and 0 errors (977 total).
+2026-12-02 01:10:29.640 - records_manager - INFO - Received all records, processing now...
+2026-12-02 01:10:29.643 - records_manager - INFO - Processing records results...
+2026-12-02 01:10:29.828 - records_manager - INFO - _finalize_and_process_results completed
+2026-12-02 01:10:29.829 - system_controller - INFO - System state: processing -> stopping
+2026-12-02 01:10:29.829 - system_controller - INFO - All results received, initiating shutdown
+2026-12-02 01:10:29.831 - system_controller - INFO - System state: stopping -> shutdown
+2026-12-02 01:10:30.434 - ExporterManager - INFO - Exporting all records
+2026-12-02 01:10:30.492 - RawRecordAggregator - INFO - Aggregating 1 raw record files from /tmp/burst-baseline/results-baseline/0-gateway-4/aiperf/raw_records to /tmp/burst-baseline/results-baseline/0-gateway-4/aiperf/profile_export_raw.jsonl
+2026-12-02 01:10:30.588 - OutputsJsonExporter - INFO - Exported 977 records (0 warmup) to /tmp/burst-baseline/results-baseline/0-gateway-4/aiperf/outputs.json
+2026-12-02 01:10:30.901 - RawRecordAggregator - INFO - Aggregated 977 raw records to /tmp/burst-baseline/results-baseline/0-gateway-4/aiperf/profile_export_raw.jsonl
+2026-12-02 01:10:30.901 - ExporterManager - INFO - Exporting console data

@@ -1,0 +1,90 @@
+[
+  {
+    "route": "direct",
+    "index": 0,
+    "usage": {
+      "prompt_tokens": 163,
+      "total_tokens": 326,
+      "completion_tokens": 163,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "route": "direct",
+    "index": 25,
+    "usage": {
+      "prompt_tokens": 180,
+      "total_tokens": 519,
+      "completion_tokens": 339,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "route": "direct",
+    "index": 119,
+    "usage": {
+      "prompt_tokens": 216,
+      "total_tokens": 359,
+      "completion_tokens": 143,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "route": "direct",
+    "index": 976,
+    "usage": {
+      "prompt_tokens": 171,
+      "total_tokens": 302,
+      "completion_tokens": 131,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "route": "gateway-2",
+    "index": 0,
+    "usage": {
+      "prompt_tokens": 163,
+      "total_tokens": 326,
+      "completion_tokens": 163,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "route": "gateway-2",
+    "index": 25,
+    "usage": {
+      "prompt_tokens": 180,
+      "total_tokens": 519,
+      "completion_tokens": 339,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "route": "gateway-2",
+    "index": 119,
+    "usage": {
+      "prompt_tokens": 216,
+      "total_tokens": 359,
+      "completion_tokens": 143,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  },
+  {
+    "route": "gateway-2",
+    "index": 976,
+    "usage": {
+      "prompt_tokens": 171,
+      "total_tokens": 302,
+      "completion_tokens": 131,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    }
+  }
+]

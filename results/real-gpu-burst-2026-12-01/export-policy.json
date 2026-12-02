@@ -1,0 +1,1 @@
+{"included": "all completed-trial per-request scalar metrics, metadata and errors; queues; engine snapshots; summaries; executed source", "omitted": "per-chunk arrays, generated response text and incomplete extra trial; outside first-text/concurrency comparison", "completed_trials": 5}

@@ -1,0 +1,336 @@
+00:59:35.067 INFO     Starting AIPerf System (_single_run.py:82)
+00:59:35.072 INFO     [OK] Tokenizer /root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775 detected (tokenizer_display.py:297)
+00:59:35.072 INFO     1 tokenizer validated | 0.0s (tokenizer_display.py:306)
+00:59:35.072 INFO     HF offline mode already set, skipping cache warming (tokenizer_validator.py:306)
+00:59:35.326 INFO     GPU telemetry disabled via --no-gpu-telemetry (system_controller.py:570)
+00:59:35.327 INFO     Server metrics disabled via --no-server-metrics (system_controller.py:576)
+00:59:35.343 INFO     Registered: Worker_Manager ('worker_manager') [0/0] (service_registry.py:196)
+00:59:35.344 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+00:59:35.344 INFO     Registered Worker Manager (id: 'worker_manager') (system_controller_dispatch.py:145)
+00:59:35.347 INFO     Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable) (otel_metrics_results_processor.py:127)
+00:59:35.347 INFO     Record metrics export enabled: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/profile_export.jsonl (record_export_jsonl_writer.py:70)
+00:59:35.352 INFO     Registered: Dataset_Manager ('dataset_manager') [0/0] (service_registry.py:196)
+00:59:35.352 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+00:59:35.364 INFO     RawRecordWriter initialized: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/raw_records/raw_records_record_processor_67822246.jsonl - FULL request/response data will be exported (files may be large) (raw_record_writer_processor.py:80)
+00:59:35.367 INFO     OutputsJsonRecordProcessor initialized: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/output_fragments/output_fragments_record_processor_67822246.jsonl (outputs_json_record_processor.py:111)
+00:59:35.387 INFO     Registered: Record_Processor ('record_processor_67822246') [0/0] (service_registry.py:196)
+00:59:35.387 INFO     Registered Record Processor (id: 'record_processor_67822246') (system_controller_dispatch.py:145)
+00:59:35.387 INFO     Registered: Records_Manager ('records_manager') [0/0] (service_registry.py:196)
+00:59:35.387 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+00:59:35.438 INFO     Registered Dataset Manager (id: 'dataset_manager') (system_controller_dispatch.py:145)
+00:59:35.470 INFO     Registered Records Manager (id: 'records_manager') (system_controller_dispatch.py:145)
+00:59:35.470 INFO     Registered Record Processor (id: 'record_processor_67822246') (system_controller_dispatch.py:145)
+00:59:35.498 INFO     Registered: Worker ('worker_736bbfdc') [0/0] (service_registry.py:196)
+00:59:35.498 INFO     Registered Worker (id: 'worker_736bbfdc') (system_controller_dispatch.py:145)
+00:59:35.501 INFO     Registered: Timing_Manager ('timing_manager') [0/0] (service_registry.py:196)
+00:59:35.501 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+00:59:35.501 INFO     Registered Timing Manager (id: 'timing_manager') (system_controller_dispatch.py:145)
+00:59:35.599 INFO     Registered Worker (id: 'worker_736bbfdc') (system_controller_dispatch.py:145)
+00:59:35.828 INFO     System state: initializing -> configuring (system_controller.py:772)
+00:59:35.829 INFO     AIPerf System is CONFIGURING (system_controller.py:601)
+00:59:35.829 INFO     Configuring all services to start profiling (system_controller.py:785)
+00:59:35.830 INFO     Configuring tokenizers for inference result parser (resolve_alias: True) (inference_result_parser.py:120)
+00:59:35.830 INFO     Waiting for dataset to be configured before configuring timing (manager.py:182)
+00:59:35.923 INFO     Memory-mapped dataset cache HIT (key=be6ac6a09455cae37f40ed6413a0b4cf); skipping tokenizer + composer. (dataset_manager.py:226)
+00:59:35.924 INFO     Restored mmap cache file dataset.dat via hardlink in 0.000s (0.00 GiB) (mmap_cache.py:527)
+00:59:35.924 INFO     Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB) (mmap_cache.py:527)
+00:59:35.924 INFO     Restored mmap cache files in 0.000s via dataset=hardlink index=hardlink (dataset=0.00 GiB, index=0.00 GiB) (mmap_cache.py:571)
+00:59:35.938 INFO     sampling strategy: sequential, unique conversations: 977, unique turn count: 977 (dataset_manager.py:944)
+00:59:35.955 INFO     Initialized 1 phase(s): ['Profiling'] (phase_orchestrator.py:358)
+00:59:36.064 INFO     Dataset client initialized and freed 0 conversations from memory (dataset_manager.py:365)
+00:59:36.800 INFO     Initialized tokenizers: {'thesis-model': {'class': 'Qwen2Tokenizer', 'name_or_path': '/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775'}} in 0.97 seconds (inference_result_parser.py:146)
+00:59:36.801 INFO     All services configured in 0.97 seconds (system_controller.py:794)
+00:59:36.801 INFO     System state: configuring -> ready (system_controller.py:772)
+00:59:36.801 INFO     AIPerf System is CONFIGURED (system_controller.py:605)
+00:59:36.804 INFO     All services started profiling successfully (system_controller.py:814)
+00:59:36.804 INFO     System state: ready -> profiling (system_controller.py:772)
+00:59:36.804 INFO     AIPerf System is PROFILING (system_controller.py:615)
+00:59:36.804 INFO     Waiting for result domains: profile (system_controller.py:1913)
+00:59:36.810 INFO     Built schedule with 977 timestamps, zero_ms=0, auto_offset=True (fixed_schedule.py:148)
+00:59:36.810 NOTICE   Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 977 requests, 977 sessions (runner.py:772)
+00:59:36.812 INFO     Credit phase start: profiling (records_manager.py:1635)
+00:59:37.665 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (records_manager.py:1235)
+00:59:37.666 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (accumulator.py:258)
+00:59:40.215 WARNING  OSL mismatch: got 148 tokens (requested 156, diff -5.1%) (osl_mismatch_metrics.py:193)
+00:59:44.284 WARNING  OSL mismatch: got 117 tokens (requested 126, diff -7.1%) (osl_mismatch_metrics.py:193)
+00:59:47.178 WARNING  OSL mismatch: got 142 tokens (requested 151, diff -6.0%) (osl_mismatch_metrics.py:193)
+00:59:48.206 WARNING  OSL mismatch: got 273 tokens (requested 339, diff -19.5%) (osl_mismatch_metrics.py:193)
+00:59:48.948 WARNING  OSL mismatch: got 135 tokens (requested 144, diff -6.2%) (osl_mismatch_metrics.py:193)
+00:59:55.744 WARNING  OSL mismatch: got 105 tokens (requested 111, diff -5.4%) (osl_mismatch_metrics.py:193)
+00:59:57.117 WARNING  OSL mismatch: got 116 tokens (requested 125, diff -7.2%) (osl_mismatch_metrics.py:193)
+00:59:57.827 WARNING  OSL mismatch: got 104 tokens (requested 113, diff -8.0%) (osl_mismatch_metrics.py:193)
+01:00:00.259 WARNING  OSL mismatch: got 121 tokens (requested 128, diff -5.5%) (osl_mismatch_metrics.py:193)
+01:00:00.976 WARNING  OSL mismatch: got 127 tokens (requested 136, diff -6.6%) (osl_mismatch_metrics.py:193)
+01:00:05.531 WARNING  OSL mismatch: got 128 tokens (requested 136, diff -5.9%) (osl_mismatch_metrics.py:193)
+01:00:09.846 WARNING  OSL mismatch: got 126 tokens (requested 135, diff -6.7%) (osl_mismatch_metrics.py:193)
+01:00:11.216 WARNING  OSL mismatch: got 241 tokens (requested 256, diff -5.9%) (osl_mismatch_metrics.py:193)
+01:00:13.520 WARNING  OSL mismatch: got 114 tokens (requested 132, diff -13.6%) (osl_mismatch_metrics.py:193)
+01:00:15.146 WARNING  OSL mismatch: got 117 tokens (requested 126, diff -7.1%) (osl_mismatch_metrics.py:193)
+01:00:17.508 WARNING  OSL mismatch: got 118 tokens (requested 130, diff -9.2%) (osl_mismatch_metrics.py:193)
+01:00:18.344 WARNING  OSL mismatch: got 150 tokens (requested 161, diff -6.8%) (osl_mismatch_metrics.py:193)
+01:00:28.821 WARNING  OSL mismatch: got 148 tokens (requested 160, diff -7.5%) (osl_mismatch_metrics.py:193)
+01:00:30.736 WARNING  OSL mismatch: got 164 tokens (requested 173, diff -5.2%) (osl_mismatch_metrics.py:193)
+01:00:35.243 WARNING  OSL mismatch: got 143 tokens (requested 155, diff -7.7%) (osl_mismatch_metrics.py:193)
+01:00:38.341 WARNING  OSL mismatch: got 140 tokens (requested 148, diff -5.4%) (osl_mismatch_metrics.py:193)
+01:00:41.354 WARNING  OSL mismatch: got 109 tokens (requested 115, diff -5.2%) (osl_mismatch_metrics.py:193)
+01:00:45.896 WARNING  OSL mismatch: got 115 tokens (requested 130, diff -11.5%) (osl_mismatch_metrics.py:193)
+01:00:50.656 WARNING  OSL mismatch: got 132 tokens (requested 143, diff -7.7%) (osl_mismatch_metrics.py:193)
+01:00:55.856 WARNING  OSL mismatch: got 96 tokens (requested 102, diff -5.9%) (osl_mismatch_metrics.py:193)
+01:00:59.313 WARNING  OSL mismatch: got 108 tokens (requested 114, diff -5.3%) (osl_mismatch_metrics.py:193)
+01:01:03.961 WARNING  OSL mismatch: got 145 tokens (requested 154, diff -5.8%) (osl_mismatch_metrics.py:193)
+01:01:05.504 WARNING  OSL mismatch: got 162 tokens (requested 171, diff -5.3%) (osl_mismatch_metrics.py:193)
+01:01:06.220 WARNING  OSL mismatch: got 105 tokens (requested 111, diff -5.4%) (osl_mismatch_metrics.py:193)
+01:01:06.256 WARNING  OSL mismatch: got 128 tokens (requested 143, diff -10.5%) (osl_mismatch_metrics.py:193)
+01:01:07.473 WARNING  OSL mismatch: got 99 tokens (requested 105, diff -5.7%) (osl_mismatch_metrics.py:193)
+01:01:11.293 WARNING  OSL mismatch: got 109 tokens (requested 115, diff -5.2%) (osl_mismatch_metrics.py:193)
+01:01:12.982 WARNING  OSL mismatch: got 113 tokens (requested 119, diff -5.0%) (osl_mismatch_metrics.py:193)
+01:01:14.396 WARNING  OSL mismatch: got 151 tokens (requested 163, diff -7.4%) (osl_mismatch_metrics.py:193)
+01:01:15.895 WARNING  OSL mismatch: got 148 tokens (requested 156, diff -5.1%) (osl_mismatch_metrics.py:193)
+01:01:16.930 WARNING  OSL mismatch: got 146 tokens (requested 170, diff -14.1%) (osl_mismatch_metrics.py:193)
+01:01:24.816 WARNING  OSL mismatch: got 154 tokens (requested 166, diff -7.2%) (osl_mismatch_metrics.py:193)
+01:01:26.767 WARNING  OSL mismatch: got 146 tokens (requested 170, diff -14.1%) (osl_mismatch_metrics.py:193)
+01:01:33.019 WARNING  OSL mismatch: got 144 tokens (requested 152, diff -5.3%) (osl_mismatch_metrics.py:193)
+01:01:35.057 WARNING  OSL mismatch: got 130 tokens (requested 139, diff -6.5%) (osl_mismatch_metrics.py:193)
+01:01:36.888 WARNING  OSL mismatch: got 137 tokens (requested 146, diff -6.2%) (osl_mismatch_metrics.py:193)
+01:01:37.113 WARNING  OSL mismatch: got 126 tokens (requested 135, diff -6.7%) (osl_mismatch_metrics.py:193)
+01:01:39.249 WARNING  OSL mismatch: got 111 tokens (requested 123, diff -9.8%) (osl_mismatch_metrics.py:193)
+01:01:43.730 WARNING  OSL mismatch: got 110 tokens (requested 116, diff -5.2%) (osl_mismatch_metrics.py:193)
+01:01:46.502 WARNING  OSL mismatch: got 151 tokens (requested 160, diff -5.6%) (osl_mismatch_metrics.py:193)
+01:01:48.049 WARNING  OSL mismatch: got 134 tokens (requested 143, diff -6.3%) (osl_mismatch_metrics.py:193)
+01:01:56.649 WARNING  OSL mismatch: got 133 tokens (requested 142, diff -6.3%) (osl_mismatch_metrics.py:193)
+01:02:02.240 WARNING  OSL mismatch: got 127 tokens (requested 136, diff -6.6%) (osl_mismatch_metrics.py:193)
+01:02:05.630 WARNING  OSL mismatch: got 138 tokens (requested 147, diff -6.1%) (osl_mismatch_metrics.py:193)
+01:02:10.069 WARNING  OSL mismatch: got 122 tokens (requested 131, diff -6.9%) (osl_mismatch_metrics.py:193)
+01:02:10.386 WARNING  OSL mismatch: got 141 tokens (requested 149, diff -5.4%) (osl_mismatch_metrics.py:193)
+01:02:13.853 WARNING  OSL mismatch: got 131 tokens (requested 140, diff -6.4%) (osl_mismatch_metrics.py:193)
+01:02:18.909 WARNING  OSL mismatch: got 100 tokens (requested 106, diff -5.7%) (osl_mismatch_metrics.py:193)
+01:02:21.027 WARNING  OSL mismatch: got 110 tokens (requested 128, diff -14.1%) (osl_mismatch_metrics.py:193)
+01:02:23.370 WARNING  OSL mismatch: got 117 tokens (requested 129, diff -9.3%) (osl_mismatch_metrics.py:193)
+01:02:28.564 WARNING  OSL mismatch: got 115 tokens (requested 124, diff -7.3%) (osl_mismatch_metrics.py:193)
+01:02:29.195 WARNING  OSL mismatch: got 111 tokens (requested 117, diff -5.1%) (osl_mismatch_metrics.py:193)
+01:02:29.988 WARNING  OSL mismatch: got 140 tokens (requested 149, diff -6.0%) (osl_mismatch_metrics.py:193)
+01:02:30.585 WARNING  OSL mismatch: got 102 tokens (requested 110, diff -7.3%) (osl_mismatch_metrics.py:193)
+01:02:34.982 WARNING  OSL mismatch: got 132 tokens (requested 141, diff -6.4%) (osl_mismatch_metrics.py:193)
+01:02:40.202 WARNING  OSL mismatch: got 150 tokens (requested 162, diff -7.4%) (osl_mismatch_metrics.py:193)
+01:02:51.608 WARNING  OSL mismatch: got 109 tokens (requested 115, diff -5.2%) (osl_mismatch_metrics.py:193)
+01:02:54.438 WARNING  OSL mismatch: got 139 tokens (requested 148, diff -6.1%) (osl_mismatch_metrics.py:193)
+01:02:54.611 WARNING  OSL mismatch: got 106 tokens (requested 112, diff -5.4%) (osl_mismatch_metrics.py:193)
+01:02:55.930 WARNING  OSL mismatch: got 132 tokens (requested 141, diff -6.4%) (osl_mismatch_metrics.py:193)
+01:03:01.318 WARNING  OSL mismatch: got 113 tokens (requested 122, diff -7.4%) (osl_mismatch_metrics.py:193)
+01:03:01.856 WARNING  OSL mismatch: got 167 tokens (requested 176, diff -5.1%) (osl_mismatch_metrics.py:193)
+01:03:03.513 WARNING  OSL mismatch: got 167 tokens (requested 176, diff -5.1%) (osl_mismatch_metrics.py:193)
+01:03:06.798 WARNING  OSL mismatch: got 145 tokens (requested 154, diff -5.8%) (osl_mismatch_metrics.py:193)
+01:03:09.189 WARNING  OSL mismatch: got 160 tokens (requested 169, diff -5.3%) (osl_mismatch_metrics.py:193)
+01:03:14.458 WARNING  OSL mismatch: got 141 tokens (requested 156, diff -9.6%) (osl_mismatch_metrics.py:193)
+01:03:18.079 WARNING  OSL mismatch: got 103 tokens (requested 112, diff -8.0%) (osl_mismatch_metrics.py:193)
+01:03:25.836 WARNING  OSL mismatch: got 111 tokens (requested 117, diff -5.1%) (osl_mismatch_metrics.py:193)
+01:03:28.640 WARNING  OSL mismatch: got 115 tokens (requested 130, diff -11.5%) (osl_mismatch_metrics.py:193)
+01:03:33.336 WARNING  OSL mismatch: got 135 tokens (requested 144, diff -6.2%) (osl_mismatch_metrics.py:193)
+01:03:34.930 WARNING  OSL mismatch: got 139 tokens (requested 151, diff -7.9%) (osl_mismatch_metrics.py:193)
+01:03:36.220 WARNING  OSL mismatch: got 112 tokens (requested 118, diff -5.1%) (osl_mismatch_metrics.py:193)
+01:03:36.940 WARNING  OSL mismatch: got 119 tokens (requested 131, diff -9.2%) (osl_mismatch_metrics.py:193)
+01:03:38.378 WARNING  OSL mismatch: got 115 tokens (requested 124, diff -7.3%) (osl_mismatch_metrics.py:193)
+01:03:39.917 WARNING  OSL mismatch: got 146 tokens (requested 155, diff -5.8%) (osl_mismatch_metrics.py:193)
+01:03:40.171 WARNING  OSL mismatch: got 128 tokens (requested 137, diff -6.6%) (osl_mismatch_metrics.py:193)
+01:03:41.763 WARNING  OSL mismatch: got 163 tokens (requested 172, diff -5.2%) (osl_mismatch_metrics.py:193)
+01:03:51.322 WARNING  OSL mismatch: got 125 tokens (requested 137, diff -8.8%) (osl_mismatch_metrics.py:193)
+01:03:52.109 WARNING  OSL mismatch: got 129 tokens (requested 145, diff -11.0%) (osl_mismatch_metrics.py:193)
+01:03:52.628 WARNING  OSL mismatch: got 106 tokens (requested 112, diff -5.4%) (osl_mismatch_metrics.py:193)
+01:04:01.027 WARNING  OSL mismatch: got 132 tokens (requested 141, diff -6.4%) (osl_mismatch_metrics.py:193)
+01:04:02.762 WARNING  OSL mismatch: got 116 tokens (requested 124, diff -6.5%) (osl_mismatch_metrics.py:193)
+01:04:08.534 WARNING  OSL mismatch: got 118 tokens (requested 127, diff -7.1%) (osl_mismatch_metrics.py:193)
+01:04:09.553 WARNING  OSL mismatch: got 131 tokens (requested 143, diff -8.4%) (osl_mismatch_metrics.py:193)
+01:04:13.072 WARNING  OSL mismatch: got 113 tokens (requested 119, diff -5.0%) (osl_mismatch_metrics.py:193)
+01:04:14.892 WARNING  OSL mismatch: got 134 tokens (requested 142, diff -5.6%) (osl_mismatch_metrics.py:193)
+01:04:22.892 WARNING  OSL mismatch: got 170 tokens (requested 179, diff -5.0%) (osl_mismatch_metrics.py:193)
+01:04:26.075 WARNING  OSL mismatch: got 147 tokens (requested 156, diff -5.8%) (osl_mismatch_metrics.py:193)
+01:04:26.554 WARNING  OSL mismatch: got 103 tokens (requested 115, diff -10.4%) (osl_mismatch_metrics.py:193)
+01:04:30.086 WARNING  OSL mismatch: got 151 tokens (requested 163, diff -7.4%) (osl_mismatch_metrics.py:193)
+01:04:32.171 WARNING  OSL mismatch: got 101 tokens (requested 122, diff -17.2%) (osl_mismatch_metrics.py:193)
+01:04:32.401 WARNING  OSL mismatch: got 132 tokens (requested 141, diff -6.4%) (osl_mismatch_metrics.py:193)
+01:04:35.811 NOTICE   Phase profiling (profiling) sending complete | sent=977, completed=844, in_flight=133 | sessions: sent=977, completed=844 (runner.py:1231)
+01:04:35.813 INFO     Sent 977 requests. Waiting for all to complete... (records_manager.py:1667)
+01:04:41.504 WARNING  OSL mismatch: got 138 tokens (requested 150, diff -8.0%) (osl_mismatch_metrics.py:193)
+01:04:44.044 WARNING  OSL mismatch: got 108 tokens (requested 114, diff -5.3%) (osl_mismatch_metrics.py:193)
+01:04:44.187 WARNING  OSL mismatch: got 120 tokens (requested 130, diff -7.7%) (osl_mismatch_metrics.py:193)
+01:04:45.003 WARNING  OSL mismatch: got 144 tokens (requested 153, diff -5.9%) (osl_mismatch_metrics.py:193)
+01:04:45.693 WARNING  OSL mismatch: got 117 tokens (requested 128, diff -8.6%) (osl_mismatch_metrics.py:193)
+01:04:47.932 WARNING  OSL mismatch: got 104 tokens (requested 113, diff -8.0%) (osl_mismatch_metrics.py:193)
+01:04:53.411 WARNING  OSL mismatch: got 132 tokens (requested 140, diff -5.7%) (osl_mismatch_metrics.py:193)
+01:05:01.011 WARNING  OSL mismatch: got 162 tokens (requested 171, diff -5.3%) (osl_mismatch_metrics.py:193)
+01:05:02.423 WARNING  OSL mismatch: got 120 tokens (requested 128, diff -6.2%) (osl_mismatch_metrics.py:193)
+01:05:04.160 WARNING  OSL mismatch: got 110 tokens (requested 117, diff -6.0%) (osl_mismatch_metrics.py:193)
+01:05:06.803 WARNING  OSL mismatch: got 133 tokens (requested 141, diff -5.7%) (osl_mismatch_metrics.py:193)
+01:05:07.786 WARNING  OSL mismatch: got 143 tokens (requested 153, diff -6.5%) (osl_mismatch_metrics.py:193)
+01:05:09.302 WARNING  OSL mismatch: got 129 tokens (requested 136, diff -5.1%) (osl_mismatch_metrics.py:193)
+01:05:11.923 WARNING  OSL mismatch: got 116 tokens (requested 131, diff -11.5%) (osl_mismatch_metrics.py:193)
+01:05:15.220 WARNING  OSL mismatch: got 118 tokens (requested 127, diff -7.1%) (osl_mismatch_metrics.py:193)
+01:05:18.190 WARNING  OSL mismatch: got 106 tokens (requested 118, diff -10.2%) (osl_mismatch_metrics.py:193)
+01:05:18.347 WARNING  OSL mismatch: got 144 tokens (requested 153, diff -5.9%) (osl_mismatch_metrics.py:193)
+01:05:23.262 WARNING  OSL mismatch: got 159 tokens (requested 168, diff -5.4%) (osl_mismatch_metrics.py:193)
+01:05:24.693 WARNING  OSL mismatch: got 132 tokens (requested 141, diff -6.4%) (osl_mismatch_metrics.py:193)
+01:05:25.230 NOTICE   Phase profiling (profiling) complete | completed=977, cancelled=0, errors=84 | sessions: completed=977, cancelled=0 | elapsed=348.42s (runner.py:1357)
+01:05:25.230 NOTICE   All credits completed (phase_orchestrator.py:375)
+01:05:25.231 INFO     Received credits complete from 'timing_manager' (system_controller.py:901)
+01:05:25.231 INFO     System state: profiling -> processing (system_controller.py:772)
+01:05:25.232 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1796173176810856656, sent_end_ns=1796173475811803967, requests_end_ns=1796173525230199021, baseline_start_ns=1796173176810835414, baseline_end_ns=1796173525230217649, total_expected_requests=977, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=977, final_requests_cancelled=0, final_request_errors=84, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=False, grace_period_timeout_triggered=False, was_cancelled=False, sessions_ended_on_truncation=0, turns_skipped_on_truncation=0, records_end_ns=None, success_records=892, error_records=84) (records_manager.py:1696)
+01:05:25.232 NOTICE   All requests have completed, please wait for the results to be processed (currently 976 of 977 records processed)... (records_manager.py:1707)
+01:05:25.232 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1752)
+01:05:25.240 INFO     Processed 893 valid requests and 84 errors (977 total). (records_manager.py:1431)
+01:05:25.240 INFO     Received all records, processing now... (records_manager.py:1437)
+01:05:25.243 INFO     Processing records results... (records_manager.py:2746)
+01:05:25.412 INFO     _finalize_and_process_results completed (records_manager.py:1586)
+01:05:25.412 INFO     System state: processing -> stopping (system_controller.py:772)
+01:05:25.413 INFO     All results received, initiating shutdown (system_controller.py:1908)
+01:05:25.413 INFO     System state: stopping -> shutdown (system_controller.py:772)
+01:05:26.016 INFO     Exporting all records (exporter_manager.py:97)
+01:05:26.075 INFO     Aggregating 1 raw record files from /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/raw_records to /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/profile_export_raw.jsonl (raw_record_writer_processor.py:228)
+01:05:26.111 INFO     Exported 977 records (0 warmup) to /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/outputs.json (outputs_json_exporter.py:87)
+01:05:26.348 INFO     Aggregated 977 raw records to /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/profile_export_raw.jsonl (raw_record_writer_processor.py:244)
+01:05:26.348 INFO     Exporting console data (exporter_manager.py:527)
+
+
+               NVIDIA AIPerf | Error Summary                
+┏━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Code ┃              Type ┃ Message               ┃ Count ┃
+┡━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│  429 │ Too Many Requests │ {"error": "rejected"} │    84 │
+└──────┴───────────────────┴───────────────────────┴───────┘
+
+
+                                              NVIDIA AIPerf | LLM Metrics: Effective                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                        Metric ┃       avg ┃    min ┃       max ┃       p99 ┃       p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│              Effective Concurrency (requests) │     76.04 │   0.00 │    134.00 │    130.00 │    129.00 │     84.00 │     48.68 │
+│      Effective Decode Throughput (tokens/sec) │    356.64 │   0.00 │ 55,721.17 │    496.03 │    407.42 │    393.72 │    202.69 │
+│     Effective Prefill Throughput (tokens/sec) │    438.20 │   0.00 │ 11,182.87 │    840.67 │    539.01 │    453.09 │    360.11 │
+│       Effective Decode Concurrency (requests) │      1.90 │   0.00 │      2.00 │      2.00 │      2.00 │      2.00 │      0.33 │
+│      Effective Prefill Concurrency (requests) │     74.14 │   0.00 │    129.00 │    128.00 │    127.00 │     82.00 │     48.63 │
+│       Effective Total Throughput (tokens/sec) │    794.84 │   0.00 │ 11,377.58 │  1,224.11 │    914.28 │    818.42 │    358.88 │
+│          Effective Decode Throughput Per User │    185.87 │   0.00 │ 39,588.85 │    332.41 │    204.49 │    197.19 │    159.65 │
+│                             (tokens/sec/user) │           │        │           │           │           │           │           │
+│         Effective Prefill Throughput Per User │     31.34 │   0.00 │ 10,546.82 │    301.88 │     71.25 │      4.16 │    172.18 │
+│                             (tokens/sec/user) │           │        │           │           │           │           │           │
+│                     Tokens In Flight (tokens) │ 13,131.77 │   0.00 │ 22,677.01 │ 22,479.64 │ 22,117.69 │ 14,412.55 │  8,304.82 │
+│             Effective Latency (CO-aware) (ms) │ 29,670.31 │ 601.68 │ 51,353.38 │ 51,145.93 │ 50,165.43 │ 32,166.84 │ 18,689.48 │
+│ Effective Latency (CO-aware) (error-adjusted) │       N/A │ 601.68 │       N/A │       N/A │ 51,017.31 │ 36,455.93 │       N/A │
+│                                          (ms) │           │        │           │           │           │           │           │
+└───────────────────────────────────────────────┴───────────┴────────┴───────────┴───────────┴───────────┴───────────┴───────────┘
+                                     NVIDIA AIPerf | LLM Metrics: Active                                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃                                 Metric ┃    avg ┃    min ┃       max ┃      p99 ┃    p90 ┃    p50 ┃    std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │ 360.50 │   0.00 │ 55,721.17 │   496.27 │ 407.52 │ 393.87 │ 200.35 │
+│ Active Prefill Throughput (tokens/sec) │ 459.36 │   3.52 │ 11,182.87 │   840.67 │ 540.89 │ 466.48 │ 355.27 │
+│      Active Decode Throughput Per User │ 187.88 │   0.00 │ 39,588.85 │   334.78 │ 204.55 │ 197.26 │ 159.33 │
+│                      (tokens/sec/user) │        │        │           │          │        │        │        │
+│     Active Prefill Throughput Per User │  32.86 │   3.42 │ 10,546.82 │   301.88 │  71.80 │   4.43 │ 176.14 │
+│                      (tokens/sec/user) │        │        │           │          │        │        │        │
+│   Active Total Throughput (tokens/sec) │ 801.79 │ 144.19 │ 11,377.58 │ 1,224.11 │ 914.36 │ 818.85 │ 352.63 │
+└────────────────────────────────────────┴────────┴────────┴───────────┴──────────┴────────┴────────┴────────┘
+                                     NVIDIA AIPerf | LLM Metrics: Usage                                     
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━┓
+┃                                 Metric ┃        avg ┃    min ┃    max ┃    p99 ┃    p90 ┃    p50 ┃   std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━┩
+│           Usage Prompt Tokens (tokens) │     170.97 │ 156.00 │ 216.00 │ 197.08 │ 182.00 │ 169.00 │  8.41 │
+│       Usage Completion Tokens (tokens) │     144.34 │  94.00 │ 339.00 │ 243.08 │ 171.00 │ 140.00 │ 25.64 │
+│            Usage Total Tokens (tokens) │     315.31 │ 265.00 │ 528.00 │ 417.16 │ 345.80 │ 310.00 │ 27.80 │
+│     Total Usage Prompt Tokens (tokens) │ 152,678.00 │    N/A │    N/A │    N/A │    N/A │    N/A │   N/A │
+│ Total Usage Completion Tokens (tokens) │ 128,893.00 │    N/A │    N/A │    N/A │    N/A │    N/A │   N/A │
+│      Total Usage Total Tokens (tokens) │ 281,571.00 │    N/A │    N/A │    N/A │    N/A │    N/A │   N/A │
+└────────────────────────────────────────┴────────────┴────────┴────────┴────────┴────────┴────────┴───────┘
+                                                      NVIDIA AIPerf | LLM Metrics                                                      
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                             Metric ┃       avg ┃    min ┃       max ┃       p99 ┃       p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│                           Time to First Token (ms) │ 28,927.37 │  17.07 │ 50,707.71 │ 50,315.54 │ 49,426.17 │ 31,398.60 │ 18,686.41 │
+│                          Time to Second Token (ms) │      3.96 │   0.00 │     19.18 │      6.04 │      4.17 │      3.99 │      1.11 │
+│                    Time to First Output Token (ms) │ 28,927.37 │  17.07 │ 50,707.71 │ 50,315.54 │ 49,426.17 │ 31,398.60 │ 18,686.41 │
+│                               Request Latency (ms) │ 29,654.61 │ 599.12 │ 51,329.75 │ 51,116.93 │ 50,150.25 │ 32,149.43 │ 18,682.13 │
+│                               Decode Duration (ms) │    727.24 │ 475.34 │  1,712.15 │  1,224.64 │    863.56 │    706.12 │    130.29 │
+│                          Full Decode Duration (ms) │    740.95 │ 477.74 │  1,713.63 │  1,246.34 │    872.54 │    719.85 │    130.38 │
+│                           Inter Token Latency (ms) │      5.23 │   4.91 │      6.29 │      5.70 │      5.38 │      5.21 │      0.14 │
+│                  Full-Response Inter Token Latency │      5.33 │   4.91 │      6.39 │      5.81 │      5.51 │      5.32 │      0.16 │
+│                                               (ms) │           │        │           │           │           │           │           │
+│                   Output Token Throughput Per User │    191.31 │ 158.86 │    203.79 │    200.79 │    196.86 │    191.98 │      4.89 │
+│                                  (tokens/sec/user) │           │        │           │           │           │           │           │
+│      E2E Output Token Throughput (tokens/sec/user) │     20.94 │   1.82 │    197.58 │    189.13 │     71.10 │      4.24 │     40.44 │
+│     Full-Response Output Token Throughput Per User │    187.72 │ 156.56 │    203.61 │    199.52 │    194.77 │    187.92 │      5.57 │
+│                                  (tokens/sec/user) │           │        │           │           │           │           │           │
+│                    Output Sequence Length (tokens) │    140.15 │  91.00 │    331.00 │    241.08 │    167.00 │    136.00 │     25.22 │
+│                     Input Sequence Length (tokens) │    170.97 │ 156.00 │    216.00 │    197.08 │    182.00 │    169.00 │      8.41 │
+│               Output Token Throughput (tokens/sec) │    359.21 │    N/A │       N/A │       N/A │       N/A │       N/A │       N/A │
+│                Input Token Throughput (tokens/sec) │    438.20 │    N/A │       N/A │       N/A │       N/A │       N/A │       N/A │
+│                  Request Throughput (requests/sec) │      2.56 │    N/A │       N/A │       N/A │       N/A │       N/A │       N/A │
+│               Completed Requests (Success + Error) │    977.00 │    N/A │       N/A │       N/A │       N/A │       N/A │       N/A │
+│                                         (requests) │           │        │           │           │           │           │           │
+│                             Request Error Rate (%) │      8.60 │    N/A │       N/A │       N/A │       N/A │       N/A │       N/A │
+│                           Request Count (requests) │    893.00 │    N/A │       N/A │       N/A │       N/A │       N/A │       N/A │
+│                   Request Latency (error-adjusted) │       N/A │ 599.12 │       N/A │       N/A │ 50,999.60 │ 36,432.01 │       N/A │
+│                                               (ms) │           │        │           │           │           │           │           │
+│              Full Decode Duration (error-adjusted) │       N/A │ 477.74 │       N/A │       N/A │  1,113.92 │    729.96 │       N/A │
+│                                               (ms) │           │        │           │           │           │           │           │
+│               Time to First Token (error-adjusted) │       N/A │  17.07 │       N/A │       N/A │ 50,232.12 │ 35,712.20 │       N/A │
+│                                               (ms) │           │        │           │           │           │           │           │
+│ Full-Response Inter Token Latency (error-adjusted) │       N/A │   4.91 │       N/A │       N/A │      5.78 │      5.34 │       N/A │
+│                                               (ms) │           │        │           │           │           │           │           │
+│               Inter Token Latency (error-adjusted) │       N/A │   4.91 │       N/A │       N/A │      5.61 │      5.22 │       N/A │
+│                                               (ms) │           │        │           │           │           │           │           │
+│                   Decode Duration (error-adjusted) │       N/A │ 475.34 │       N/A │       N/A │  1,101.16 │    715.60 │       N/A │
+│                                               (ms) │           │        │           │           │           │           │           │
+└────────────────────────────────────────────────────┴───────────┴────────┴───────────┴───────────┴───────────┴───────────┴───────────┘
+
+Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses 
+prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang 
+--enable-cache-report (TRT-LLM reports it by default).
+
+╭──────────────────────────────────── Token Count Discrepancy Warning ─────────────────────────────────────╮
+│  18 of 893 requests (2.0%) show a difference exceeding 10% between:                                      │
+│    - API-reported usage tokens (from 'usage' field)                                                      │
+│    - Client-computed token counts (from tokenization)                                                    │
+│                                                                                                          │
+│  Possible Causes:                                                                                        │
+│    - Different tokenization methods (API vs client)                                                      │
+│    - API special tokens or preprocessing                                                                 │
+│                                                                                                          │
+│  Investigation Steps:                                                                                    │
+│    1. Review profile_export.jsonl for per-request usage_*_diff_pct values                                │
+│    2. Verify client tokenizer matches the model's tokenizer                                              │
+│    3. Use server token counts: --use-server-token-count (disables client tokenization and diff metrics)  │
+│    4. Adjust threshold: AIPERF_METRICS_USAGE_PCT_DIFF_THRESHOLD=10                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────────── Output Sequence Length Mismatch Warning ───────────────────────────────╮
+│  116 of 893 requests (13.0%) have output length differing from requested by more than the threshold.  │
+│  Threshold (tokens): min(requested x 5%, 50)                                                          │
+│  Average mismatch: -2.9%                                                                              │
+│                                                                                                       │
+│  Why: Server hit EOS token before reaching requested output length.                                   │
+│                                                                                                       │
+│  Fix Options:                                                                                         │
+│    - --extra-inputs ignore_eos:true - Generate until max_tokens (vLLM, TensorRT-LLM)                  │
+│    - --extra-inputs min_tokens:<N> - Set minimum output length (vLLM, TensorRT-LLM, SGLang)           │
+│    - --use-server-token-count - Use server-reported token counts if tokenizer mismatch suspected      │
+│                                                                                                       │
+│  Diagnostics:                                                                                         │
+│    - Review profile_export.jsonl -> osl_mismatch_diff_pct for per-request values                      │
+│    - Adjust: AIPERF_METRICS_OSL_MISMATCH_PCT_THRESHOLD=5                                              │
+│    - Adjust: AIPERF_METRICS_OSL_MISMATCH_MAX_TOKEN_THRESHOLD=50                                       │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+CLI Command: aiperf profile --model 'thesis-model' --tokenizer 
+'/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59
+c2c2f167def9a775' --endpoint-type 'chat' --streaming --url 'http://127.0.0.1:36261' --input-file 
+'/tmp/burst-baseline/development-busy.csv' --custom-dataset-type 'burst_gpt_trace' --fixed-schedule 
+--apply-chat-template --random-seed 42 --use-legacy-max-tokens --extra-inputs 'ignore_eos:true' 
+'temperature:0' --request-timeout-seconds 180 --no-server-metrics --no-gpu-telemetry --ui None 
+--workers-max 1 --export-level 'raw' --no-auto-plot --artifact-dir 
+'/tmp/burst-baseline/results-baseline/0-gateway-2/aiperf'
+Benchmark Duration: 348.41 sec
+CSV Export: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/profile_export_aiperf.csv
+JSON Export: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/profile_export_aiperf.json
+Raw Records: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/profile_export_raw.jsonl
+Outputs JSON: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/outputs.json
+Log File: /tmp/burst-baseline/results-baseline/0-gateway-2/aiperf/logs/aiperf.log
+

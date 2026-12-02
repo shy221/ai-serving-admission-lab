@@ -12,7 +12,36 @@ How much work should a serving system accept when demand exceeds capacity? This 
 
 **November 28 update:** [BurstGPT public-trace preparation](docs/BURSTGPT-PREPARATION.md) is complete: a pinned 1.43-million-row source, six audited development/held-out windows, and AIPerf 0.14.0 protocol verification through direct and gateway routes. This milestone is local preparation, not a new GPU performance result.
 
-## Finding
+## Latest result: locate the queue before choosing an admission policy
+
+On December 1, we replayed public BurstGPT development window 2896 at original timing (977 requests, 300 seconds) against Qwen2.5-0.5B-Instruct on one NVIDIA L4 using AIPerf 0.14.0. A FIFO gateway capped at two active **full response streams** created a queue upstream of vLLM, which supported eight concurrent sequences. Raising the cap to eight restored performance close to direct vLLM.
+
+| Route / condition | P95 first text | HTTP 429 | Successful first text within 2 s / all offered |
+|---|---:|---:|---:|
+| Direct, repeat 0 | 53.583 ms | 0 | 977/977 |
+| FIFO cap 2, repeat 0 | 49.797 s | 84 | 110/977 |
+| FIFO cap 4, repeat 0 | 751.322 ms | 0 | 977/977 |
+| FIFO cap 8, repeat 0 | 56.584 ms | 0 | 977/977 |
+| FIFO cap 8, confirmation repeat 1 | 60.790 ms | 0 | 977/977 |
+
+This is a **gateway capacity calibration**, not a new admission-policy result or a production benchmark. Only cap eight was repeated; no held-out GPU evaluation has run. Read the [mechanism, exact window, length breakdown and limitations](docs/BURSTGPT-GPU-RESULTS.md), inspect the [run manifest](results/real-gpu-burst-2026-12-01/manifest.json), or recompute from per-request evidence:
+
+```sh
+python3 -m admission_lab.burst_analysis results/real-gpu-burst-2026-12-01
+```
+
+```mermaid
+flowchart LR
+  A[AIPerf: trace-timed arrivals] --> B[FIFO gateway: bounded queue]
+  B --> C[Active stream slots: 2, 4 or 8]
+  C --> D[vLLM: batching and inference]
+  D --> E[Qwen weights on one L4]
+  A -. direct comparison .-> D
+```
+
+Historical milestones below are retained with their original workloads and measurement boundaries. Their numbers must not be combined with the public-trace result.
+
+## Original simulation finding
 
 Across 100 service-length sequences, with a three-second deadline:
 
@@ -93,7 +122,7 @@ lab-01/, lab-02/      preserved original learning experiments
 
 Interactive inference combines variable request lengths with finite compute. Accepting every request can create a queue of answers that arrive too late to be useful. This project isolates admission behavior before introducing inference-runtime complexity. A real model can batch concurrent sequences, has prefill/decode phases and memory constraints, and does not behave like a serial sleep worker. The real GPU milestones measure those differences directly.
 
-Real-backend queue-limit and application-aware policy comparisons are complete. Next: design a fairness or capacity-reservation policy against the measured deadline baseline. Cancellation/resource reclamation remains unverified. Hold batching/runtime configuration fixed when attributing effects to admission control.
+Synthetic application-aware policy comparisons and the first public-trace concurrency calibration are complete. Next: validate the fixed cap on held-out traffic, establish downstream overload on development traffic, then evaluate whether an admission policy improves timely success without starving longer requests. Cancellation/resource reclamation remains unverified.
 
 ## Development
 

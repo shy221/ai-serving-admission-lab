@@ -1,0 +1,12 @@
+{
+  "reason": "User requested minimum repetition; omit second limit-two trial",
+  "completed_trials": 5,
+  "completed_trial_offers": 4885,
+  "partial_excluded": "1-gateway-4",
+  "skipped": [
+    "1-gateway-2",
+    "1-direct"
+  ],
+  "stopped_utc": "2026-12-02T01:26:58.176046+00:00",
+  "engine_idle_verified": true
+}
