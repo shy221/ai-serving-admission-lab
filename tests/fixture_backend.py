@@ -13,6 +13,9 @@ def fixture(delay=.02):
         def do_POST(self):
             body=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
             self.server.calls.append(body)
+            self.server.observations.append(dict(body=body,
+                correlation_id=self.headers.get('X-Correlation-ID'),
+                received_monotonic=time.monotonic()))
             prompt=body['messages'][0]['content']
             if prompt=='fail':
                 self.send_response(500);self.end_headers();return
@@ -39,4 +42,5 @@ def fixture(delay=.02):
                 self.wfile.write(json.dumps({'choices':[{'message':{'content':'fixture response'}}]}).encode())
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
     server.calls=[]
+    server.observations=[]
     return server

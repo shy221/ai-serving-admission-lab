@@ -1,0 +1,126 @@
+[
+  {
+    "repeat": 0,
+    "route": "direct",
+    "offered": 3,
+    "completed": 3,
+    "errors": 0,
+    "first_text_within_2s": 3,
+    "mean_first_text_s": 0.003437652666666666,
+    "p95_first_text_s": 0.0037580829999999997,
+    "token_length_mismatches": 0,
+    "returncode": 0,
+    "max_credit_to_dispatch_s": 0.002055146,
+    "replay_schedule": {
+      "replay_sched_lag_p50": {
+        "unit": "ms",
+        "avg": 1.242624
+      },
+      "replay_sched_lag_p90": {
+        "unit": "ms",
+        "avg": 1.9655680000000002
+      },
+      "replay_sched_lag_p99": {
+        "unit": "ms",
+        "avg": 2.1282304
+      },
+      "replay_sched_degraded": {
+        "unit": "count",
+        "avg": 0.0
+      }
+    }
+  },
+  {
+    "repeat": 0,
+    "route": "gateway-2",
+    "offered": 3,
+    "completed": 3,
+    "errors": 0,
+    "first_text_within_2s": 3,
+    "mean_first_text_s": 0.004098528,
+    "p95_first_text_s": 0.0048705,
+    "token_length_mismatches": 0,
+    "returncode": 0,
+    "max_credit_to_dispatch_s": 0.00237127,
+    "replay_schedule": {
+      "replay_sched_lag_p50": {
+        "unit": "ms",
+        "avg": 1.697024
+      },
+      "replay_sched_lag_p90": {
+        "unit": "ms",
+        "avg": 2.4211968
+      },
+      "replay_sched_lag_p99": {
+        "unit": "ms",
+        "avg": 2.58413568
+      },
+      "replay_sched_degraded": {
+        "unit": "count",
+        "avg": 0.0
+      }
+    }
+  },
+  {
+    "repeat": 0,
+    "route": "gateway-4",
+    "offered": 3,
+    "completed": 3,
+    "errors": 0,
+    "first_text_within_2s": 3,
+    "mean_first_text_s": 0.004486458666666666,
+    "p95_first_text_s": 0.005650042,
+    "token_length_mismatches": 0,
+    "returncode": 0,
+    "max_credit_to_dispatch_s": 0.002373563,
+    "replay_schedule": {
+      "replay_sched_lag_p50": {
+        "unit": "ms",
+        "avg": 1.085952
+      },
+      "replay_sched_lag_p90": {
+        "unit": "ms",
+        "avg": 1.8971648
+      },
+      "replay_sched_lag_p99": {
+        "unit": "ms",
+        "avg": 2.07968768
+      },
+      "replay_sched_degraded": {
+        "unit": "count",
+        "avg": 0.0
+      }
+    }
+  },
+  {
+    "repeat": 0,
+    "route": "gateway-8",
+    "offered": 3,
+    "completed": 3,
+    "errors": 0,
+    "first_text_within_2s": 3,
+    "mean_first_text_s": 0.004996430333333333,
+    "p95_first_text_s": 0.0063549999999999995,
+    "token_length_mismatches": 0,
+    "returncode": 0,
+    "max_credit_to_dispatch_s": 0.002756312,
+    "replay_schedule": {
+      "replay_sched_lag_p50": {
+        "unit": "ms",
+        "avg": 1.94688
+      },
+      "replay_sched_lag_p90": {
+        "unit": "ms",
+        "avg": 2.9577728
+      },
+      "replay_sched_lag_p99": {
+        "unit": "ms",
+        "avg": 3.18522368
+      },
+      "replay_sched_degraded": {
+        "unit": "count",
+        "avg": 0.0
+      }
+    }
+  }
+]

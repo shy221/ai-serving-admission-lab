@@ -149,6 +149,8 @@ def make_gateway(backend, model, concurrency=2, queue_limit=5,
             arrival=time.monotonic()
             event=dict(request_id=request_id, outcome='invalid', queue_wait_s=None,
                        upstream_s=None, model=model)
+            event['client_request_id']=self.headers.get('X-Request-ID')
+            event['correlation_id']=self.headers.get('X-Correlation-ID')
             acquired=False
             sent_headers=False
             upstream_start=None

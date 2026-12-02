@@ -1,0 +1,19 @@
+{
+  "source_sha256": "75c8a969a60368a34a682fbb196981f3e9e204e50c65a6857689c04fa05f2522",
+  "source_window": "development-busy",
+  "requests_per_trial": 977,
+  "arrival_scale": 1,
+  "repeats": 2,
+  "routes": [
+    "direct",
+    "gateway-2",
+    "gateway-4",
+    "gateway-8"
+  ],
+  "measured_offers": 7816,
+  "queue_limit": 128,
+  "prefix_caching": false,
+  "heldout_evaluation": false,
+  "real_gpu_run_started": false,
+  "prepared_date": "2026-12-01"
+}
